@@ -1,8 +1,11 @@
 import requests
 import json
 import base64
+import hashlib
+import hmac
 import re
 import os
+import struct
 from typing import List, Optional
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -28,6 +31,16 @@ class SportzxChannel:
 
 
 class SportzxClient:
+    CERT_SHA256 = bytes.fromhex(
+        "1676ec7db4771b0d826d70369b579684b182d2c0133be041bdd55f5d6d79a98b"
+    )
+    V3_DOMAIN = b"SXR3/kdf"
+    V4_SALT = bytes.fromhex(
+        "4adba5957f758ed2c0bd05285ec384687305bdf1468ca9766eec4829354b1d07"
+    )
+    LEGACY_KEY = b"6ayJ7jo@ao#pxVc%"
+    LEGACY_IV = b"HsjJTCA7jJztpL2w"
+
     def __init__(self, excluded_categories: List[str] = None, timeout: int = 12):
         self.excluded_categories = set(c.lower() for c in (excluded_categories or []))
         self.timeout = timeout
@@ -159,22 +172,178 @@ class SportzxClient:
             return ""
 
         try:
-            ct = base64.b64decode(b64_data)
-            key, iv = self._generate_aes_key_iv(APP_PASSWORD)
+            clean = "".join(str(b64_data).split()).replace("-", "+").replace("_", "/")
+            clean += "=" * (-len(clean) % 4)
+            raw = base64.b64decode(clean)
+        except Exception as e:
+            print(f"Base64 decode error: {e}")
+            return ""
 
-            from Crypto.Cipher import AES
-
-            cipher = AES.new(key, AES.MODE_CBC, iv)
-            pt = cipher.decrypt(ct)
-
-            pad = pt[-1]
-            if 1 <= pad <= 16:
-                pt = pt[:-pad]
-
-            return pt.decode("utf-8", errors="replace")
+        try:
+            if raw and raw[0] == 4:
+                return self._decrypt_v4(raw)
+            if raw and raw[0] == 3:
+                return self._decrypt_v3(raw)
+            return self._decrypt_legacy(raw)
         except Exception as e:
             print(f"Decryption error: {e}")
             return ""
+
+    @staticmethod
+    def _rotl32(value: int, shift: int) -> int:
+        value &= 0xffffffff
+        return ((value << shift) | (value >> (32 - shift))) & 0xffffffff
+
+    def _v3_permute(self, s: List[int]) -> None:
+        def qr(a, b, c, d):
+            s[a] = (s[a] + s[b]) & 0xffffffff
+            s[d] = self._rotl32(s[d] ^ s[a], 13)
+            s[c] = (s[c] + s[d]) & 0xffffffff
+            s[b] = self._rotl32(s[b] ^ s[c], 17)
+            s[a] = (s[a] + s[b]) & 0xffffffff
+            s[d] = self._rotl32(s[d] ^ s[a], 9)
+            s[c] = (s[c] + s[d]) & 0xffffffff
+            s[b] = self._rotl32(s[b] ^ s[c], 25)
+
+        for _ in range(10):
+            qr(0, 4, 8, 12)
+            qr(1, 5, 9, 13)
+            qr(2, 6, 10, 14)
+            qr(3, 7, 11, 15)
+            qr(0, 5, 10, 15)
+            qr(1, 6, 11, 12)
+            qr(2, 7, 8, 13)
+            qr(3, 4, 9, 14)
+
+    def _v3_sponge(self, data: bytes) -> bytes:
+        state = [((0x9E3779B9 * (i + 1)) & 0xffffffff) for i in range(16)]
+        buf = bytearray(32)
+        pos = 0
+
+        for b in data:
+            buf[pos] = b
+            pos += 1
+            if pos == 32:
+                for j in range(8):
+                    state[j] ^= struct.unpack_from("<I", buf, j * 4)[0]
+                self._v3_permute(state)
+                pos = 0
+
+        buf[pos] = 0x80
+        for i in range(pos + 1, 32):
+            buf[i] = 0
+        for j in range(8):
+            state[j] ^= struct.unpack_from("<I", buf, j * 4)[0]
+        self._v3_permute(state)
+        return struct.pack("<8I", *state[:8])
+
+    def _decrypt_v3(self, raw: bytes) -> str:
+        if len(raw) < 45:
+            raise ValueError("V3 payload too short")
+
+        nonce = raw[1:17]
+        nonce_words = struct.unpack_from("<3I", raw, 17)
+        ciphertext = raw[29:-16]
+        tag = raw[-16:]
+        pepper = bytes([
+            0xB1, 0x65, 0x7D, 0xE3, 0x09, 0xD6, 0xE7, 0x90,
+            0x60, 0x7A, 0x5C, 0x4E, 0xE7, 0xD1, 0xAF, 0x48,
+            0x53, 0xF5, 0x71, 0x85, 0x7D, 0xC9, 0x65, 0xE6,
+            0x5C, 0xB5, 0x67, 0x43, 0x92, 0x3A, 0x45, 0x79,
+        ])
+        prf = self._v3_sponge(self.V3_DOMAIN + self.CERT_SHA256 + pepper + nonce)
+        key_output = self._v3_sponge(prf + b"\x01")
+        mac_key = self._v3_sponge(prf + b"\x02")
+        key = list(struct.unpack("<8I", key_output))
+
+        state = [((0x9E3779B9 * (i + 1)) & 0xffffffff) for i in range(16)]
+        buf = bytearray(32)
+        pos = 0
+
+        def absorb(data: bytes):
+            nonlocal pos
+            for b in data:
+                buf[pos] = b
+                pos += 1
+                if pos == 32:
+                    for j in range(8):
+                        state[j] ^= struct.unpack_from("<I", buf, j * 4)[0]
+                    self._v3_permute(state)
+                    pos = 0
+
+        for chunk in (mac_key, raw[:29], ciphertext, mac_key):
+            absorb(chunk)
+        buf[pos] = 0x80
+        for i in range(pos + 1, 32):
+            buf[i] = 0
+        for j in range(8):
+            state[j] ^= struct.unpack_from("<I", buf, j * 4)[0]
+        self._v3_permute(state)
+        digest = struct.pack("<8I", *state[:8])
+        if digest[:16] != tag:
+            raise ValueError("V3 tag mismatch")
+
+        block_constants = [0x53585233, 0x9E3779B9, 0x7D3CA820, 0xC2B2AE3D]
+        plaintext = bytearray()
+        for counter in range((len(ciphertext) + 63) // 64):
+            block = block_constants + key + [counter & 0xffffffff] + list(nonce_words)
+            work = block[:]
+            self._v3_permute(work)
+            stream = struct.pack(
+                "<16I",
+                *[((work[i] + block[i]) & 0xffffffff) for i in range(16)]
+            )
+            plaintext.extend(a ^ b for a, b in zip(ciphertext[counter * 64:(counter + 1) * 64], stream))
+        return plaintext.decode("utf-8")
+
+    def _decrypt_v4(self, raw: bytes) -> str:
+        if len(raw) < 77:
+            raise ValueError("V4 payload too short")
+
+        from Crypto.Cipher import AES
+
+        kdf_nonce = raw[1:17]
+        gcm_nonce = raw[17:29]
+        ciphertext = raw[29:-48]
+        gcm_tag = raw[-48:-32]
+        hmac_tag = raw[-32:]
+
+        prk = hmac.new(kdf_nonce, self.CERT_SHA256 + b"com.sportzx.live" + self.V4_SALT, hashlib.sha256).digest()
+        enc = hmac.new(prk, b"sx2/v4/enc\x01", hashlib.sha256).digest()
+        mac = hmac.new(prk, b"sx2/v4/mac\x01", hashlib.sha256).digest()
+        if not hmac.compare_digest(hmac.new(mac, raw[:-32], hashlib.sha256).digest(), hmac_tag):
+            raise ValueError("V4 HMAC tag mismatch")
+
+        cipher = AES.new(enc[:16], AES.MODE_GCM, nonce=gcm_nonce, mac_len=16)
+        cipher.update(raw[:29])
+        plaintext = cipher.decrypt_and_verify(ciphertext, gcm_tag)
+        return plaintext.decode("utf-8")
+
+    def _decrypt_legacy(self, raw: bytes) -> str:
+        from Crypto.Cipher import AES
+
+        candidates = []
+        if len(raw) >= 20 and raw[:4] == b"\xde\xad\xbe\xef":
+            candidates.append((raw[4:20], raw[20:]))
+        elif len(raw) >= 21 and raw[1:5] == b"\xde\xad\xbe\xef":
+            candidates.append((raw[5:21], raw[21:]))
+        elif len(raw) >= 17 and raw[0] == 2:
+            candidates.append((raw[1:17], raw[17:]))
+        else:
+            candidates.append((self.LEGACY_IV, raw))
+
+        for iv, ciphertext in candidates:
+            try:
+                plaintext = AES.new(self.LEGACY_KEY, AES.MODE_CBC, iv).decrypt(ciphertext)
+                pad = plaintext[-1] if plaintext else 0
+                if 1 <= pad <= 16:
+                    plaintext = plaintext[:-pad]
+                text = plaintext.decode("utf-8", errors="ignore").strip()
+                if text.startswith(("{", "[")):
+                    return text
+            except Exception:
+                continue
+        raise ValueError("legacy decode failed")
 
     def _fetch_and_decrypt(self, url: str) -> dict:
         try:
@@ -224,7 +393,7 @@ class SportzxClient:
 
         except Exception as e:
             print(f"Firebase Install error: {e}")
-            return None
+            return "https://cdn-stream.top"
 
         config_url = "https://firebaseremoteconfig.googleapis.com/v1/projects/446339309956/namespaces/firebase:fetch"
         config_headers = {
@@ -255,10 +424,11 @@ class SportzxClient:
         try:
             r = self.session.post(config_url, json=config_body, headers=config_headers, timeout=self.timeout)
             r.raise_for_status()
-            return r.json().get("entries", {}).get("api_url")
+            api_url = r.json().get("entries", {}).get("api_url")
+            return api_url.strip() if isinstance(api_url, str) and api_url.strip() else "https://cdn-stream.top"
         except Exception as e:
             print(f"Remote Config error: {e}")
-            return None
+            return "https://cdn-stream.top"
 
     def get_channels(self) -> List[SportzxChannel]:
         api_url = self._get_api_url()
@@ -308,6 +478,20 @@ class SportzxClient:
 
                 parts = link.split("|", 1)
                 stream_url = parts[0].strip()
+                referer = None
+                origin = None
+                headers = None
+                if len(parts) > 1:
+                    for option in parts[1].split("&"):
+                        key_name, sep, value = option.partition("=")
+                        key_name = key_name.strip().lower()
+                        value = value.strip()
+                        if key_name in ("referer", "referrer"):
+                            referer = value
+                        elif key_name == "origin":
+                            origin = value
+                        elif key_name == "headers":
+                            headers = value
 
                 keyid = key = None
                 api_val = ch.get("api")
@@ -325,6 +509,9 @@ class SportzxClient:
                     keyid=keyid,
                     key=key,
                     api=api_val,
+                    headers=headers,
+                    referer=referer,
+                    origin=origin,
                 ))
 
         return channels_list
@@ -357,7 +544,8 @@ class SportzxClient:
         included = 0
 
         for ch in channels:
-            if not ch.stream_url or not ch.stream_url.lower().endswith((".mpd", ".m3u8")):
+            stream_path = ch.stream_url.lower().split("?", 1)[0]
+            if not ch.stream_url or not stream_path.endswith((".mpd", ".m3u8")):
                 continue
 
             included += 1
