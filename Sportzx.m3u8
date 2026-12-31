@@ -10,21 +10,6 @@ https://admin2.formaturamaxi.com.br/wwe.m3u8?|User-Agent=Mozilla/5.0 (Windows NT
 #EXTINF:-1 tvg-id="wwe0200aewlivefhd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Wwe",WWE 02:00 (AEW LIVE FHD)
 https://peak.fromthyheart.site/dailymotion/live/playlist/11.m3u8
 
-#EXTINF:-1 tvg-id="bigbashleague0915tensportshd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Bbl",Big Bash League 09:15 (TEN SPORTS HD)
-https://live.msnetworks.net/ten-sports/master.m3u8
-
-#EXTINF:-1 tvg-id="bigbashleague0915ptvsportshd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Bbl",Big Bash League 09:15 (PTV SPORTS HD)
-https://live.msnetworks.net/ptv-sports/master.m3u8
-
-#EXTINF:-1 tvg-id="bigbashleague0915eurosporthd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Bbl",Big Bash League 09:15 (EUROSPORT HD)
-https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
-
-#EXTINF:-1 tvg-id="bigbashleague0915tapmadfhd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Bbl",Big Bash League 09:15 (TAPMAD FHD)
-https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8|Referer=https://tapmad.com/
-
-#EXTINF:-1 tvg-id="bigbashleague0915lowquality" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Bbl",Big Bash League 09:15 (LOW QUALITY)
-http://193.47.62.44/hls/55666.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36&Referer=http://www.fawanews.sc/&Origin=http://www.fawanews.sc
-
 #EXTINF:-1 tvg-id="wweraw0130dudetvraw" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Wwe",WWE Raw 01:30 (DUDE Tv RAW)
 https://less.fromthyheart.site/dailymotion/live/playlist/1.m3u8
 
@@ -57,18 +42,6 @@ http://193.47.62.55/hls/LLLLX.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win6
 
 #EXTINF:-1 tvg-id="bengalsvsravens0215lowquality" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Nfl",Bengals vs Ravens 02:15 (LOW QUALITY)
 http://193.47.62.55/hls/LLLL.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36&Referer=http://www.fawanews.sc/&Origin=http://www.fawanews.sc
-
-#EXTINF:-1 tvg-id="d3t200730tsportshd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Cricket",D3 T20 07:30 (T SPORTS HD)
-https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8
-
-#EXTINF:-1 tvg-id="d3t200730tsportsfhd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Cricket",D3 T20 07:30 (T SPORTS FHD)
-http://103.209.196.22:84/feed1001/index.m3u8
-
-#EXTINF:-1 tvg-id="d3t200730tsportsaq" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Cricket",D3 T20 07:30 (T SPORTS - AQ)
-https://swapnofilx.duckdns.org/api/live/tsports/live.m3u8
-
-#EXTINF:-1 tvg-id="d3t200730tsportsbdix" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Cricket",D3 T20 07:30 (T SPORTS BDIX)
-http://103.16.24.4:8083/19.m3u8
 
 #EXTINF:-1 tvg-id="indiavszimbabwe0930tapmadfhd" tvg-logo="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" group-title="Cricket",India vs Zimbabwe 09:30 (TAPMAD FHD)
 https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8|Referer=https://tapmad.com/
