@@ -31,6 +31,10 @@ class SportzxChannel:
 
 
 class SportzxClient:
+    DEFAULT_DUDETV_FEED_URL = (
+        "https://raw.githubusercontent.com/STCREATIVE12/Sportzx-dudeapi/"
+        "main/public_decrypted/events_with_channels.json"
+    )
     CERT_SHA256 = bytes.fromhex(
         "1676ec7db4771b0d826d70369b579684b182d2c0133be041bdd55f5d6d79a98b"
     )
@@ -41,9 +45,19 @@ class SportzxClient:
     LEGACY_KEY = b"6ayJ7jo@ao#pxVc%"
     LEGACY_IV = b"HsjJTCA7jJztpL2w"
 
-    def __init__(self, excluded_categories: List[str] = None, timeout: int = 12):
+    def __init__(
+        self,
+        excluded_categories: List[str] = None,
+        timeout: int = 12,
+        dudetv_feed_url: Optional[str] = None,
+    ):
         self.excluded_categories = set(c.lower() for c in (excluded_categories or []))
         self.timeout = timeout
+        self.dudetv_feed_url = (
+            dudetv_feed_url
+            or os.getenv("SPORTZX_DUDETV_FEED_URL")
+            or self.DEFAULT_DUDETV_FEED_URL
+        )
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": "Dalvik/2.1.0 (Linux; Android 13)",
@@ -91,6 +105,12 @@ class SportzxClient:
 
         try:
             value = str(value).strip()
+
+            for date_format in ("%Y/%m/%d %H:%M:%S %z", "%Y-%m-%d %H:%M:%S %z"):
+                try:
+                    return datetime.strptime(value, date_format).astimezone(timezone.utc)
+                except ValueError:
+                    continue
 
             # ISO-8601 UTC
             if value.endswith("Z"):
@@ -393,7 +413,7 @@ class SportzxClient:
 
         except Exception as e:
             print(f"Firebase Install error: {e}")
-            return "https://cdn-stream.top"
+            return None
 
         config_url = "https://firebaseremoteconfig.googleapis.com/v1/projects/446339309956/namespaces/firebase:fetch"
         config_headers = {
@@ -425,96 +445,156 @@ class SportzxClient:
             r = self.session.post(config_url, json=config_body, headers=config_headers, timeout=self.timeout)
             r.raise_for_status()
             api_url = r.json().get("entries", {}).get("api_url")
-            return api_url.strip() if isinstance(api_url, str) and api_url.strip() else "https://cdn-stream.top"
+            return api_url.strip() if isinstance(api_url, str) and api_url.strip() else None
         except Exception as e:
             print(f"Remote Config error: {e}")
-            return "https://cdn-stream.top"
+            return None
 
-    def get_channels(self) -> List[SportzxChannel]:
-        api_url = self._get_api_url()
-        if not api_url:
-            print("Non è stato possibile ottenere l'URL API")
+    def _channel_from_data(
+        self,
+        event: dict,
+        channel: dict,
+        *,
+        allow_api_keys: bool = True,
+        require_hls: bool = False,
+    ) -> Optional[SportzxChannel]:
+        link = channel.get("link", "")
+        if not isinstance(link, str) or not link.strip():
+            return None
+
+        parts = link.split("|", 1)
+        stream_url = parts[0].strip()
+        if require_hls and not stream_url.lower().split("?", 1)[0].endswith(".m3u8"):
+            return None
+
+        referer = None
+        origin = None
+        headers = parts[1].strip() if len(parts) > 1 else None
+        if len(parts) > 1:
+            for option in parts[1].split("&"):
+                key_name, _, value = option.partition("=")
+                key_name = key_name.strip().lower()
+                value = value.strip()
+                if key_name in ("referer", "referrer"):
+                    referer = value
+                elif key_name == "origin":
+                    origin = value
+
+        api_val = channel.get("api") if allow_api_keys else None
+        keyid = key = None
+        if isinstance(api_val, str) and ":" in api_val:
+            keyid, key = api_val.split(":", 1)
+
+        info = event.get("eventInfo")
+        if not isinstance(info, dict):
+            info = {}
+        start_time = str(info.get("startTime") or event.get("startTime") or "")
+
+        return SportzxChannel(
+            event_title=str(event.get("title") or "Evento senza titolo"),
+            event_id=str(event.get("id") or ""),
+            event_cat=str(event.get("cat") or ""),
+            event_name=str(info.get("eventName") or ""),
+            event_time=start_time[:16].replace("/", "-") if start_time else "",
+            channel_title=channel.get("title"),
+            stream_url=stream_url,
+            keyid=keyid,
+            key=key,
+            api=api_val,
+            headers=headers,
+            referer=referer,
+            origin=origin,
+        )
+
+    def _channels_from_published_feed(self, events) -> List[SportzxChannel]:
+        if not isinstance(events, list):
             return []
 
         channels_list: List[SportzxChannel] = []
-
-        events_url = f"{api_url.rstrip('/')}/events.json"
-        events = self._fetch_and_decrypt(events_url)
-
-        if not isinstance(events, list):
-            events = []
-
-        valid_events = [
-            e for e in events
+        for event in events:
+            if not isinstance(event, dict):
+                continue
+            category = str(event.get("cat") or "")
             if (
-                isinstance(e, dict)
-                and e.get("cat")
-                and e["cat"].lower() not in self.excluded_categories
-                and self._is_current_or_upcoming(e)
-            )
-        ]
-
-        for event in valid_events:
-            eid = event.get("id")
-            if not eid:
+                not category
+                or category.lower() in self.excluded_categories
+                or not self._is_current_or_upcoming(event)
+            ):
                 continue
 
-            ch_url = f"{api_url.rstrip('/')}/channels/{eid}.json"
-            channels = self._fetch_and_decrypt(ch_url)
-
-            if not isinstance(channels, list):
+            decoded_channels = event.get("decoded_channels")
+            if not isinstance(decoded_channels, list):
                 continue
 
-            start_time = event.get("eventInfo", {}).get("startTime", "")
-            event_time_full = start_time[:16].replace("/", "-") if start_time else ""
-
-            for ch in channels:
-                if not isinstance(ch, dict):
+            for channel in decoded_channels:
+                if not isinstance(channel, dict):
                     continue
-
-                link = ch.get("link", "")
-                if not link:
-                    continue
-
-                parts = link.split("|", 1)
-                stream_url = parts[0].strip()
-                referer = None
-                origin = None
-                headers = None
-                if len(parts) > 1:
-                    for option in parts[1].split("&"):
-                        key_name, sep, value = option.partition("=")
-                        key_name = key_name.strip().lower()
-                        value = value.strip()
-                        if key_name in ("referer", "referrer"):
-                            referer = value
-                        elif key_name == "origin":
-                            origin = value
-                        elif key_name == "headers":
-                            headers = value
-
-                keyid = key = None
-                api_val = ch.get("api")
-                if api_val and ":" in api_val:
-                    keyid, key = api_val.split(":", 1)
-
-                channels_list.append(SportzxChannel(
-                    event_title=event.get("title", "Evento senza titolo"),
-                    event_id=eid,
-                    event_cat=event.get("cat", ""),
-                    event_name=event.get("eventInfo", {}).get("eventName", ""),
-                    event_time=event_time_full,
-                    channel_title=ch.get("title"),
-                    stream_url=stream_url,
-                    keyid=keyid,
-                    key=key,
-                    api=api_val,
-                    headers=headers,
-                    referer=referer,
-                    origin=origin,
-                ))
+                parsed = self._channel_from_data(
+                    event,
+                    channel,
+                    allow_api_keys=False,
+                    require_hls=True,
+                )
+                if parsed:
+                    channels_list.append(parsed)
 
         return channels_list
+
+    def _fetch_published_feed(self) -> List[SportzxChannel]:
+        try:
+            response = self.session.get(self.dudetv_feed_url, timeout=self.timeout)
+            response.raise_for_status()
+            channels = self._channels_from_published_feed(response.json())
+            print(f"Published DUDE TV feed: {len(channels)} HLS channels")
+            return channels
+        except Exception as e:
+            print(f"Published DUDE TV feed failed: {e}")
+            return []
+
+    def get_channels(self) -> List[SportzxChannel]:
+        api_url = self._get_api_url()
+        channels_list: List[SportzxChannel] = []
+
+        if api_url:
+            events_url = f"{api_url.rstrip('/')}/events.json"
+            events = self._fetch_and_decrypt(events_url)
+            if not isinstance(events, list):
+                events = []
+
+            valid_events = [
+                event
+                for event in events
+                if (
+                    isinstance(event, dict)
+                    and event.get("cat")
+                    and str(event["cat"]).lower() not in self.excluded_categories
+                    and self._is_current_or_upcoming(event)
+                )
+            ]
+
+            for event in valid_events:
+                event_id = event.get("id")
+                if not event_id:
+                    continue
+
+                channels = self._fetch_and_decrypt(
+                    f"{api_url.rstrip('/')}/channels/{event_id}.json"
+                )
+                if not isinstance(channels, list):
+                    continue
+
+                for channel in channels:
+                    if not isinstance(channel, dict):
+                        continue
+                    parsed = self._channel_from_data(event, channel)
+                    if parsed:
+                        channels_list.append(parsed)
+
+        if channels_list:
+            return channels_list
+
+        print("Primary SportzX API unavailable; trying the published DUDE TV feed")
+        return self._fetch_published_feed()
 
     # ───────────────────────────────────────────────────────────────
     # Funzione per aumentare l'orario di +1 ora (solo HH:MM)
@@ -592,7 +672,10 @@ class SportzxClient:
                 lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
                 lines.append(f"#KODIPROP:inputstream.adaptive.license_key={ch.keyid}:{ch.key}")
 
-            lines.append(ch.stream_url)
+            stream_url = ch.stream_url
+            if ch.headers:
+                stream_url += f"|{ch.headers.lstrip('|')}"
+            lines.append(stream_url)
             lines.append("")
 
         contenuto = "\n".join(lines).rstrip()
