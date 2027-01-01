@@ -1,10 +1,14 @@
+import base64
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from Sportzx import SportzxClient
+from Crypto.Cipher import AES
+
+from Sportzx import SportzxChannel, SportzxClient
 
 
 class SportzxFeedTests(unittest.TestCase):
@@ -99,11 +103,116 @@ class SportzxFeedTests(unittest.TestCase):
         expected = []
         with (
             patch.object(self.client, "_get_api_url", return_value=None),
+            patch.object(self.client, "gateways", []),
             patch.object(self.client, "_fetch_published_feed", return_value=expected) as fetch,
         ):
             self.assertEqual(self.client.get_channels(), expected)
 
         fetch.assert_called_once_with()
+
+    def test_gateway_is_used_when_remote_config_fails(self):
+        start = datetime.now(timezone.utc) + timedelta(days=1)
+        events = [
+            {
+                "id": 77,
+                "title": "Match",
+                "cat": "Football",
+                "eventInfo": {"startTime": start.strftime("%Y/%m/%d %H:%M:%S %z")},
+            }
+        ]
+        channels = [
+            {"title": "HD", "link": "https://streams.example/live.m3u8"},
+        ]
+
+        def fake_fetch(url):
+            if url.endswith("/events.json"):
+                return events
+            if url.endswith("/channels/77.json"):
+                return channels
+            return {}
+
+        with (
+            patch.object(self.client, "_get_api_url", return_value=None),
+            patch.object(self.client, "gateways", ["https://gw.example/"]),
+            patch.object(self.client, "_fetch_and_decrypt", side_effect=fake_fetch),
+            patch.object(self.client, "_fetch_published_feed") as published,
+        ):
+            result = self.client.get_channels()
+
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0].stream_url, "https://streams.example/live.m3u8")
+        published.assert_not_called()
+
+    def test_second_legacy_key_pair_is_decoded(self):
+        plaintext = json.dumps([{"id": 1}]).encode("utf-8")
+        pad = 16 - (len(plaintext) % 16)
+        plaintext += bytes([pad]) * pad
+        raw = AES.new(
+            b"HmIcX6iHMHfI0zji", AES.MODE_CBC, b"MZ63rk5cIGYEy0GY"
+        ).encrypt(plaintext)
+        encoded = base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+        self.assertEqual(
+            json.loads(self.client._decrypt_data(encoded)), [{"id": 1}]
+        )
+
+    def test_playlist_time_uses_rome_local_time_in_summer_and_winter(self):
+        winter = SportzxChannel(
+            event_title="Winter",
+            event_id="1",
+            event_cat="Football",
+            event_name="",
+            event_time="2026-12-31 20:00:00 +0000",
+            channel_title="HD",
+            stream_url="https://streams.example/winter.m3u8",
+        )
+        summer = SportzxChannel(
+            event_title="Summer",
+            event_id="2",
+            event_cat="Football",
+            event_name="",
+            event_time="2026-07-01 19:00:00 +0000",
+            channel_title="HD",
+            stream_url="https://streams.example/summer.m3u8",
+        )
+
+        with TemporaryDirectory() as output_dir:
+            path = Path(output_dir) / "playlist.m3u8"
+            playlist = self.client.generate_m3u(
+                [winter, summer], filename=str(path)
+            )
+
+        self.assertIn("Winter 21:00", playlist)
+        self.assertIn("Summer 21:00", playlist)
+
+    def test_playlist_dedupes_streams_and_cleans_group_title(self):
+        def make_channel(url, headers=None):
+            return SportzxChannel(
+                event_title="Match",
+                event_id="9",
+                event_cat="Serie A 🇮🇹",
+                event_name="",
+                event_time="2026-12-31 20:00:00 +0000",
+                channel_title="HD",
+                stream_url=url,
+                headers=headers,
+            )
+
+        channels = [
+            make_channel("https://streams.example/a.m3u8", "Referer=https://x/"),
+            make_channel("https://streams.example/a.m3u8", "Referer=https://x/"),
+            make_channel("https://streams.example/b.m3u8"),
+            make_channel("https://streams.example/b.m3u8"),
+        ]
+
+        with TemporaryDirectory() as output_dir:
+            path = Path(output_dir) / "playlist.m3u8"
+            playlist = self.client.generate_m3u(channels, filename=str(path))
+
+        self.assertEqual(playlist.count("https://streams.example/a.m3u8"), 1)
+        self.assertEqual(playlist.count("https://streams.example/b.m3u8"), 1)
+        self.assertIn('group-title="Serie A"', playlist)
+        self.assertNotIn("🇮🇹", playlist)
 
 
 if __name__ == "__main__":
