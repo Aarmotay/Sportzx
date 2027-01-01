@@ -113,6 +113,11 @@ class SportzxFeedTests(unittest.TestCase):
             "|Referer=https%3A%2F%2Fexample.com&User-Agent=feed-test",
             playlist,
         )
+        self.assertIn(
+            "#EXTVLCOPT:http-referrer=https%3A%2F%2Fexample.com",
+            playlist,
+        )
+        self.assertIn("#EXTVLCOPT:http-user-agent=feed-test", playlist)
 
     def test_primary_api_failure_uses_published_feed(self):
         expected = []
@@ -379,6 +384,41 @@ class SportzxFeedTests(unittest.TestCase):
             "https://streams.example/playlist/1/load?&.m3u8", playlist
         )
         self.assertIn("|Referer=https://gooz.aapmains.net", playlist)
+        self.assertIn(
+            "#EXTVLCOPT:http-referrer=https://gooz.aapmains.net",
+            playlist,
+        )
+
+    def test_dash_pipe_has_no_extvlcopt_lines(self):
+        channel = SportzxChannel(
+            event_title="Dash",
+            event_id="2",
+            event_cat="NFL",
+            event_name="",
+            event_time="2026-12-31 20:00:00 +0000",
+            channel_title="",
+            stream_url=(
+                "https://streams.example/live.mpd"
+                "|user-agent=Mozilla/5.0&Referer=https://example.com/"
+            ),
+        )
+        response = FakeResponse(
+            200, b"<MPD></MPD>", "application/dash+xml"
+        )
+
+        with patch.object(self.client.session, "get", return_value=response):
+            with TemporaryDirectory() as output_dir:
+                path = Path(output_dir) / "playlist.m3u8"
+                playlist = self.client.generate_m3u(
+                    [channel], filename=str(path)
+                )
+
+        self.assertIn(
+            "https://streams.example/live.mpd"
+            "|user-agent=Mozilla/5.0&Referer=https://example.com/",
+            playlist,
+        )
+        self.assertNotIn("#EXTVLCOPT", playlist)
 
 
 if __name__ == "__main__":
