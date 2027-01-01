@@ -707,7 +707,10 @@ class SportzxClient:
     @staticmethod
     def _stream_request_headers(ch: SportzxChannel) -> dict:
         headers = {}
-        for option in (ch.headers or "").lstrip("|").split("&"):
+        option_text = ch.headers or ""
+        if not option_text and "|" in ch.stream_url:
+            option_text = ch.stream_url.split("|", 1)[1]
+        for option in option_text.lstrip("|").split("&"):
             key_name, sep, value = option.partition("=")
             key_name = key_name.strip()
             value = value.strip()
@@ -741,6 +744,27 @@ class SportzxClient:
                 pass
 
     @staticmethod
+    def _vlc_header_lines(headers: str) -> List[str]:
+        referer = ""
+        user_agent = ""
+        for option in (headers or "").lstrip("|").split("&"):
+            key_name, sep, value = option.partition("=")
+            key_name = key_name.strip().lower()
+            value = value.strip()
+            if not sep or not key_name or not value:
+                continue
+            if key_name in ("referer", "referrer") and not referer:
+                referer = value
+            elif key_name in ("user-agent", "user_agent") and not user_agent:
+                user_agent = value
+        result = []
+        if referer:
+            result.append(f"#EXTVLCOPT:http-referrer={referer}")
+        if user_agent:
+            result.append(f"#EXTVLCOPT:http-user-agent={user_agent}")
+        return result
+
+    @staticmethod
     def _is_placeholder_image(body: bytes, content_type: str = "") -> bool:
         if content_type and content_type.lower().strip().startswith("image/"):
             return True
@@ -753,7 +777,7 @@ class SportzxClient:
 
     def _stream_is_usable(self, ch: SportzxChannel) -> bool:
         """Drop links that return 403/404 or serve an image instead of video."""
-        url = ch.stream_url
+        url = ch.stream_url.split("|", 1)[0].strip()
         headers = self._stream_request_headers(ch)
         try:
             resp = self.session.get(
@@ -944,16 +968,20 @@ class SportzxClient:
         seen_streams = set()
 
         for ch in channels:
-            stream_url_lower = ch.stream_url.lower()
+            raw_stream_url = (ch.stream_url or "").strip()
+            embedded_headers = ""
+            if "|" in raw_stream_url:
+                raw_stream_url, embedded_headers = raw_stream_url.split("|", 1)
+            stream_url_lower = raw_stream_url.lower()
             stream_path = stream_url_lower.split("?", 1)[0]
-            if not ch.stream_url or not (
+            if not raw_stream_url or not (
                 stream_path.endswith((".mpd", ".m3u8"))
-                or ".m3u8" in stream_url_lower.split("|", 1)[0]
+                or ".m3u8" in stream_url_lower
             ):
                 continue
 
-            headers = (ch.headers or "").strip().lstrip("|")
-            stream_key = (ch.stream_url, headers, ch.keyid or "", ch.key or "")
+            headers = (ch.headers or embedded_headers or "").strip().lstrip("|")
+            stream_key = (raw_stream_url, headers, ch.keyid or "", ch.key or "")
             if stream_key in seen_streams:
                 continue
 
@@ -1029,7 +1057,14 @@ class SportzxClient:
                 lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
                 lines.append(f"#KODIPROP:inputstream.adaptive.license_key={ch.keyid}:{ch.key}")
 
-            stream_url = ch.stream_url
+            is_hls = (
+                ch.stream_url.lower().split("?", 1)[0].endswith(".m3u8")
+                or ".m3u8" in ch.stream_url.lower().split("|", 1)[0]
+            )
+            if headers and is_hls:
+                lines.extend(self._vlc_header_lines(headers))
+
+            stream_url = ch.stream_url.split("|", 1)[0].strip()
             if headers:
                 stream_url += f"|{headers}"
             lines.append(stream_url)
