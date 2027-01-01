@@ -128,6 +128,30 @@
     <title lang="en">Bengals vs Ravens</title>
     <category lang="en">NFL</category>
   </programme>
+  <channel id="bengalsvsravens0215sportzxnflhd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (SportzX NFL HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215sportzxnflhd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215server2hd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (SERVER 2 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215server2hd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215server3hd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (SERVER 3 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215server3hd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
   <channel id="bengalsvsravens0215hdquality">
     <display-name lang="en">Bengals vs Ravens 02:15 (HD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -168,6 +192,14 @@
     <title lang="en">Missouri vs Baylor</title>
     <category lang="en">NCAA</category>
   </programme>
+  <channel id="missourivsbaylor0130server1hd">
+    <display-name lang="en">Missouri vs Baylor 01:30 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101003000 +0000" stop="20270101040000 +0000" channel="missourivsbaylor0130server1hd">
+    <title lang="en">Missouri vs Baylor</title>
+    <category lang="en">NCAA</category>
+  </programme>
   <channel id="missourivsbaylor0130lowquality">
     <display-name lang="en">Missouri vs Baylor 01:30 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -189,6 +221,14 @@
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
   <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200pelicanscamfhd">
+    <title lang="en">Pelicans vs Lakers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="pelicansvslakers0200server1hd">
+    <display-name lang="en">Pelicans vs Lakers 02:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200server1hd">
     <title lang="en">Pelicans vs Lakers</title>
     <category lang="en">NBA</category>
   </programme>
@@ -224,6 +264,14 @@
     <title lang="en">Thunder vs Heat</title>
     <category lang="en">NBA</category>
   </programme>
+  <channel id="thundervsheat0200server1hd">
+    <display-name lang="en">Thunder vs Heat 02:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="thundervsheat0200server1hd">
+    <title lang="en">Thunder vs Heat</title>
+    <category lang="en">NBA</category>
+  </programme>
   <channel id="thundervsheat0200hdquality">
     <display-name lang="en">Thunder vs Heat 02:00 (HD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -256,6 +304,22 @@
     <title lang="en">Suns vs Knicks</title>
     <category lang="en">NBA</category>
   </programme>
+  <channel id="sunsvsknicks0300server1hd">
+    <display-name lang="en">Suns vs Knicks 03:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300server1hd">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="sunsvsknicks0300server2hd">
+    <display-name lang="en">Suns vs Knicks 03:00 (SERVER 2 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300server2hd">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
   <channel id="sunsvsknicks0300fhdquality">
     <display-name lang="en">Suns vs Knicks 03:00 (FHD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -271,6 +335,22 @@
   <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300lowquality">
     <title lang="en">Suns vs Knicks</title>
     <category lang="en">NBA</category>
+  </programme>
+  <channel id="gonzagavscornell0200server1hd">
+    <display-name lang="en">Gonzaga vs Cornell 02:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="gonzagavscornell0200server1hd">
+    <title lang="en">Gonzaga vs Cornell</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="wichitastatevsnorthtexas0200server1hd">
+    <display-name lang="en">Wichita State vs North Texas 02:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="wichitastatevsnorthtexas0200server1hd">
+    <title lang="en">Wichita State vs North Texas</title>
+    <category lang="en">NCAA</category>
   </programme>
   <channel id="mammothvsavalanche0000premiersportsfhd">
     <display-name lang="en">Mammoth vs Avalanche 00:00 (PREMIER SPORTS FHD)</display-name>
@@ -288,6 +368,14 @@
     <title lang="en">Mammoth vs Avalanche</title>
     <category lang="en">NHL</category>
   </programme>
+  <channel id="flamesvsjets0200server1hd">
+    <display-name lang="en">Flames vs Jets 02:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="flamesvsjets0200server1hd">
+    <title lang="en">Flames vs Jets</title>
+    <category lang="en">NHL</category>
+  </programme>
   <channel id="flamesvsjets0200lowquality">
     <display-name lang="en">Flames vs Jets 02:00 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -301,6 +389,14 @@
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
   <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="starsvsrangers0300primevideofhd">
+    <title lang="en">Stars vs Rangers</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="starsvsrangers0300server1hd">
+    <display-name lang="en">Stars vs Rangers 03:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="starsvsrangers0300server1hd">
     <title lang="en">Stars vs Rangers</title>
     <category lang="en">NHL</category>
   </programme>
