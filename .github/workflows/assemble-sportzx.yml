@@ -1,0 +1,22 @@
+name: Assemble Sportzx
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble Sportzx.py
+        run: |
+          cat Sportzx.py.a Sportzx.py.b Sportzx.py.c > Sportzx.py
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add Sportzx.py
+          git rm -q Sportzx.py.a Sportzx.py.b Sportzx.py.c .github/workflows/assemble-sportzx.yml
+          git diff --cached --quiet || git commit -m "Keep HLS links with query extension and try next variant"
+          git push
