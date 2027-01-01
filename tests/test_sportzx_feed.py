@@ -11,6 +11,21 @@ from Crypto.Cipher import AES
 from Sportzx import SportzxChannel, SportzxClient
 
 
+class FakeResponse:
+    def __init__(self, status, body=b"", content_type="", url=""):
+        self.status_code = status
+        self._body = body
+        self.headers = {"Content-Type": content_type} if content_type else {}
+        self.url = url
+        self.raw = self
+
+    def read(self, size=-1, decode_content=False):
+        return self._body[:size]
+
+    def close(self):
+        pass
+
+
 class SportzxFeedTests(unittest.TestCase):
     def setUp(self):
         self.client = SportzxClient()
@@ -213,6 +228,101 @@ class SportzxFeedTests(unittest.TestCase):
         self.assertEqual(playlist.count("https://streams.example/b.m3u8"), 1)
         self.assertIn('group-title="Serie A"', playlist)
         self.assertNotIn("🇮🇹", playlist)
+
+    def test_gateway_retries_once_before_published_feed(self):
+        start = datetime.now(timezone.utc) + timedelta(days=1)
+        events = [
+            {
+                "id": 88,
+                "title": "Match",
+                "cat": "Football",
+                "eventInfo": {"startTime": start.strftime("%Y/%m/%d %H:%M:%S %z")},
+            }
+        ]
+        channels = [{"title": "HD", "link": "https://streams.example/live.m3u8"}]
+        attempts = {"events": 0}
+
+        def fake_fetch(url):
+            if url.endswith("/events.json"):
+                attempts["events"] += 1
+                return {} if attempts["events"] == 1 else events
+            if url.endswith("/channels/88.json"):
+                return channels
+            return {}
+
+        with (
+            patch.object(self.client, "_get_api_url", return_value=None),
+            patch.object(self.client, "gateways", ["https://gw.example/"]),
+            patch.object(self.client, "_fetch_and_decrypt", side_effect=fake_fetch),
+            patch.object(self.client, "_fetch_published_feed") as published,
+        ):
+            result = self.client.get_channels()
+
+        self.assertEqual(len(result), 1)
+        self.assertEqual(attempts["events"], 2)
+        published.assert_not_called()
+
+    def test_playlist_drops_403_404_and_placeholder_streams(self):
+        def make_channel(name, url):
+            return SportzxChannel(
+                event_title=name,
+                event_id=name,
+                event_cat="Football",
+                event_name="",
+                event_time="2026-12-31 20:00:00 +0000",
+                channel_title="",
+                stream_url=url,
+            )
+
+        channels = [
+            make_channel("Good", "https://streams.example/good.m3u8"),
+            make_channel("Missing", "https://streams.example/404.m3u8"),
+            make_channel("Blocked", "https://streams.example/403.m3u8"),
+            make_channel("Image", "https://streams.example/image.m3u8"),
+        ]
+        responses = {
+            "https://streams.example/good.m3u8": FakeResponse(
+                200,
+                b"#EXTM3U\n#EXTINF:4,\ngood.ts\n",
+                "application/vnd.apple.mpegurl",
+                "https://streams.example/good.m3u8",
+            ),
+            "https://streams.example/good.ts": FakeResponse(
+                206, b"\x00\x00\x00\x18styp" + b"0" * 16, "video/mp4"
+            ),
+            "https://streams.example/404.m3u8": FakeResponse(
+                404, b"not found", "text/html"
+            ),
+            "https://streams.example/403.m3u8": FakeResponse(403),
+            "https://streams.example/image.m3u8": FakeResponse(
+                200,
+                b"#EXTM3U\n#EXTINF:4,\nimage.ts\n",
+                "application/vnd.apple.mpegurl",
+                "https://streams.example/image.m3u8",
+            ),
+            "https://streams.example/image.ts": FakeResponse(
+                206, b"\x89PNG\r\n\x1a\n" + b"0" * 32, "image/png"
+            ),
+        }
+
+        def fake_get(url, **kwargs):
+            return responses[url]
+
+        with patch.object(self.client.session, "get", side_effect=fake_get):
+            with TemporaryDirectory() as output_dir:
+                path = Path(output_dir) / "playlist.m3u8"
+                playlist = self.client.generate_m3u(channels, filename=str(path))
+                epg = (Path(output_dir) / "epg.xml").read_text(encoding="utf-8")
+
+        self.assertIn("https://streams.example/good.m3u8", playlist)
+        self.assertNotIn("404.m3u8", playlist)
+        self.assertNotIn("403.m3u8", playlist)
+        self.assertNotIn("image.m3u8", playlist)
+        self.assertIn('url-tvg="https://raw.githubusercontent.com/Aarmotay/Sportzx/main/epg.xml"', playlist)
+        self.assertIn("<tv", epg)
+        self.assertIn('channel id="good2100"', epg)
+        self.assertIn('programme start="20261231200000 +0000"', epg)
+        self.assertIn("Good", epg)
 
 
 if __name__ == "__main__":
