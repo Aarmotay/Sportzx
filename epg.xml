@@ -1,5 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="sportzx">
+  <channel id="predatorsvspanthers2000server1hd">
+    <display-name lang="en">Predators vs Panthers 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101190000 +0000" stop="20270101220000 +0000" channel="predatorsvspanthers2000server1hd">
+    <title lang="en">Predators vs Panthers</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="predatorsvspanthers2000lowquality">
+    <display-name lang="en">Predators vs Panthers 20:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101190000 +0000" stop="20270101220000 +0000" channel="predatorsvspanthers2000lowquality">
+    <title lang="en">Predators vs Panthers</title>
+    <category lang="en">NHL</category>
+  </programme>
   <channel id="burnleyvssheffieldutd1830daznsportsfhd">
     <display-name lang="en">Burnley vs Sheffield Utd 18:30 (DAZN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -39,62 +55,6 @@
   <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830lowquality">
     <title lang="en">Burnley vs Sheffield Utd</title>
     <category lang="en">Championship</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730daznsportsfhd">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (DAZN SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730daznsportsfhd">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730foxsportsfhd">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxsportsfhd">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730foxdeportes">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX DEPORTES)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxdeportes">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730sportdigitalfussball">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (SportDigital Fussball)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730sportdigitalfussball">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730foxsportshd">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX SPORTS HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxsportshd">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730tahmanyahaq">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (TAHMANYAH - AQ)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730tahmanyahaq">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
-  </programme>
-  <channel id="alnassrvsalhilal1730tahmanyahhd">
-    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (TAHMANYAH HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730tahmanyahhd">
-    <title lang="en">Al-Nassr vs Al-Hilal</title>
-    <category lang="en">Pro League</category>
   </programme>
   <channel id="notredamevsiowa1800hbomaxfhd">
     <display-name lang="en">Notre Dame vs Iowa 18:00 (HBO MAX FHD)</display-name>
@@ -247,6 +207,22 @@
   <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130tsn5sportsfhd">
     <title lang="en">Raptors vs Clippers</title>
     <category lang="en">NBA</category>
+  </programme>
+  <channel id="ducksvsdevils2200premiersportsfhd">
+    <display-name lang="en">Ducks vs Devils 22:00 (PREMIER SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="ducksvsdevils2200premiersportsfhd">
+    <title lang="en">Ducks vs Devils</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="penguinsvswild0000premiersportsfhd">
+    <display-name lang="en">Penguins vs Wild 00:00 (PREMIER SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101230000 +0000" stop="20270102020000 +0000" channel="penguinsvswild0000premiersportsfhd">
+    <title lang="en">Penguins vs Wild</title>
+    <category lang="en">NHL</category>
   </programme>
   <channel id="leedsvseverton2100fubosportsfhd">
     <display-name lang="en">Leeds vs Everton 21:00 (FUBO SPORTS FHD)</display-name>
