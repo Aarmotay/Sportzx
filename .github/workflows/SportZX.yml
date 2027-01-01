@@ -3,7 +3,7 @@ name: AA-Sportzx
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 * * * *"  # Every hour at minute 0 (UTC)
+    - cron: "*/20 * * * *"  # Every 20 minutes
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -41,6 +41,22 @@ jobs:
       - name: Run Sportzx Scraper
         run: |
           python Sportzx.py
+
+      - name: Check playlist size
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          entries = sum(
+              1
+              for line in Path("Sportzx.m3u8").read_text(encoding="utf-8").splitlines()
+              if line.startswith("#EXTINF")
+          )
+          print(f"Playlist entries: {entries}")
+          if entries < 10:
+              raise SystemExit("Playlist has fewer than 10 entries")
+          if not Path("epg.xml").is_file():
+              raise SystemExit("EPG file was not created")
+          PY
 
       - name: Commit and push updated M3U8 file
         run: |
