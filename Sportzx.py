@@ -62,7 +62,9 @@ class SportzxClient:
         "https://raw.githubusercontent.com/Aarmotay/Sportzx/main/epg.xml"
     )
     GATEWAY_RETRIES = 1
+    STREAM_CHECK_RETRIES = 1
     STREAM_CHECK_WORKERS = 8
+    MAX_NAME_LENGTH = 70
     EMOJI_RE = re.compile(
         "[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\U000E0000-\U000E007F]"
     )
@@ -704,6 +706,16 @@ class SportzxClient:
             tz = timezone(timedelta(hours=1))
         return start.astimezone(tz).strftime("%H:%M")
 
+    def _is_live_now(self, ch: SportzxChannel) -> bool:
+        start = self._parse_event_datetime(ch.event_time)
+        if start is None:
+            return False
+        now = datetime.now(timezone.utc)
+        stop = self._parse_event_datetime(ch.end_time)
+        if stop is None or stop <= start:
+            stop = start + timedelta(hours=4)
+        return start <= now <= stop
+
     @staticmethod
     def _stream_request_headers(ch: SportzxChannel) -> dict:
         headers = {}
@@ -776,7 +788,18 @@ class SportzxClient:
         return False
 
     def _stream_is_usable(self, ch: SportzxChannel) -> bool:
-        """Drop links that return 403/404 or serve an image instead of video."""
+        url = ch.stream_url.split("|", 1)[0].strip()
+        reason = ""
+        for attempt in range(self.STREAM_CHECK_RETRIES + 1):
+            usable, reason = self._stream_check_once(ch)
+            if usable:
+                if reason:
+                    print(f"Stream check skipped {url}: {reason}")
+                return True
+        print(f"Drop stream ({reason}): {url}")
+        return False
+
+    def _stream_check_once(self, ch: SportzxChannel):
         url = ch.stream_url.split("|", 1)[0].strip()
         headers = self._stream_request_headers(ch)
         try:
@@ -788,30 +811,36 @@ class SportzxClient:
                 allow_redirects=True,
             )
         except Exception as e:
-            print(f"Stream check skipped {url}: {e}")
-            return True
+            return True, str(e)
 
         try:
             status = resp.status_code
             if status in (403, 404):
-                print(f"Drop stream ({status}): {url}")
-                return False
+                return False, str(status)
             if status != 200:
-                return True
+                return True, ""
 
             if url.lower().split("?", 1)[0].endswith(".mpd"):
-                body = self._read_prefix(resp, 2048)
+                body = self._read_prefix(resp, 131072)
                 if self._is_placeholder_image(
                     body, resp.headers.get("Content-Type", "")
                 ):
-                    print(f"Drop stream (placeholder image): {url}")
-                    return False
-                return True
+                    return False, "placeholder image"
+                if ch.keyid:
+                    text = body.decode("utf-8", errors="ignore")
+                    kids = {
+                        kid.lower().replace("-", "")
+                        for kid in re.findall(r'default_KID="([^"]+)"', text)
+                    }
+                    keyid = ch.keyid.strip().lower().replace("-", "")
+                    if kids and keyid not in kids:
+                        return False, "key mismatch"
+                return True, ""
 
             body = self._read_prefix(resp, 65536)
             text = body.decode("utf-8", errors="ignore").lstrip("\ufeff \t\r\n")
             if not text.startswith("#EXTM3U"):
-                return True
+                return True, ""
             media_url = getattr(resp, "url", None) or url
 
             if "#EXT-X-STREAM-INF" in text:
@@ -824,33 +853,28 @@ class SportzxClient:
                                 variants.append(urljoin(media_url, candidate))
                                 break
                 if not variants:
-                    return True
+                    return True, ""
                 saw_blocked = ""
                 for variant_url in variants:
                     result = self._check_hls_variant(url, variant_url, headers)
                     if result is True:
-                        return True
+                        return True, ""
                     if result == "image":
-                        print(f"Drop stream (placeholder image): {url}")
-                        return False
+                        return False, "placeholder image"
                     if isinstance(result, str) and result.startswith("blocked:"):
                         saw_blocked = result.split(":", 1)[1]
                 if saw_blocked:
-                    print(f"Drop stream ({saw_blocked}): {url}")
-                    return False
-                return True
+                    return False, saw_blocked
+                return True, ""
 
             result = self._check_hls_media(url, media_url, text, headers)
             if result == "image":
-                print(f"Drop stream (placeholder image): {url}")
-                return False
+                return False, "placeholder image"
             if isinstance(result, str) and result.startswith("blocked:"):
-                print(f"Drop stream ({result.split(':', 1)[1]}): {url}")
-                return False
-            return True
+                return False, result.split(":", 1)[1]
+            return True, ""
         except Exception as e:
-            print(f"Stream check skipped {url}: {e}")
-            return True
+            return True, str(e)
         finally:
             self._close_response(resp)
 
@@ -988,6 +1012,10 @@ class SportzxClient:
             seen_streams.add(stream_key)
             candidates.append((ch, headers))
 
+        candidates.sort(
+            key=lambda item: 0 if self._is_live_now(item[0]) else 1
+        )
+
         if self.verify_streams and candidates:
             from concurrent.futures import ThreadPoolExecutor
 
@@ -1027,8 +1055,12 @@ class SportzxClient:
 
             # Pulizia
             nome_pulito = re.sub(r'[^\w\s\-\:\(\)\,\.\']', ' ', nome_finale).strip()
+            if len(nome_pulito) > self.MAX_NAME_LENGTH:
+                nome_pulito = nome_pulito[:self.MAX_NAME_LENGTH].rstrip(" -(")
 
             gruppo = self._clean_category(ch.event_cat)
+            live_now = self._is_live_now(ch)
+            gruppo_playlist = "Live now" if live_now else gruppo
 
             tvg = re.sub(r'[^a-z0-9]', '', nome_pulito.lower())
             if tvg:
@@ -1046,10 +1078,11 @@ class SportzxClient:
                 suffix += 1
             seen_tvg_ids.add(tvg_id)
 
+            titolo = f"[LIVE] {nome_pulito}" if live_now else nome_pulito
             extinf = (
                 f'#EXTINF:-1 tvg-id="{tvg_id}" '
                 f'tvg-logo="{generic_logo}" '
-                f'group-title="{gruppo}",{nome_pulito}'
+                f'group-title="{gruppo_playlist}",{titolo}'
             )
 
             lines.append(extinf)

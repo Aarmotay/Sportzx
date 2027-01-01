@@ -419,6 +419,128 @@ class SportzxFeedTests(unittest.TestCase):
             playlist,
         )
         self.assertNotIn("#EXTVLCOPT", playlist)
+    def test_stream_check_retries_once_before_dropping(self):
+        channel = SportzxChannel(
+            event_title="Retry",
+            event_id="3",
+            event_cat="NFL",
+            event_name="",
+            event_time="2026-12-31 20:00:00 +0000",
+            channel_title="",
+            stream_url="https://streams.example/retry.m3u8",
+        )
+        responses = [
+            FakeResponse(404, b"not found", "text/html"),
+            FakeResponse(
+                200,
+                b"#EXTM3U\n#EXTINF:4,\nok.ts\n",
+                "application/vnd.apple.mpegurl",
+                "https://streams.example/retry.m3u8",
+            ),
+            FakeResponse(
+                206, b"\x00\x00\x00\x18styp" + b"0" * 16, "video/mp2t"
+            ),
+        ]
+
+        with patch.object(self.client.session, "get", side_effect=responses):
+            self.assertTrue(self.client._stream_is_usable(channel))
+
+    def test_live_events_are_marked_and_first(self):
+        client = SportzxClient(verify_streams=False)
+        now = datetime.now(timezone.utc)
+        live = SportzxChannel(
+            event_title="Live Match",
+            event_id="4",
+            event_cat="Football",
+            event_name="",
+            event_time=(now - timedelta(minutes=10)).strftime(
+                "%Y-%m-%d %H:%M:%S %z"
+            ),
+            end_time=(now + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S %z"),
+            channel_title="HD",
+            stream_url="https://streams.example/live.m3u8",
+        )
+        later = SportzxChannel(
+            event_title="Later Match",
+            event_id="5",
+            event_cat="Football",
+            event_name="",
+            event_time=(now + timedelta(days=1)).strftime(
+                "%Y-%m-%d %H:%M:%S %z"
+            ),
+            channel_title="HD",
+            stream_url="https://streams.example/later.m3u8",
+        )
+
+        with TemporaryDirectory() as output_dir:
+            path = Path(output_dir) / "playlist.m3u8"
+            playlist = client.generate_m3u([later, live], filename=str(path))
+
+        self.assertIn('group-title="Live now"', playlist)
+        self.assertIn("[LIVE] Live Match", playlist)
+        self.assertLess(
+            playlist.index("[LIVE] Live Match"),
+            playlist.index("Later Match"),
+        )
+
+    def test_dash_key_mismatch_is_dropped(self):
+        def make_channel(name, keyid):
+            return SportzxChannel(
+                event_title=name,
+                event_id=name,
+                event_cat="NFL",
+                event_name="",
+                event_time="2026-12-31 20:00:00 +0000",
+                channel_title="",
+                stream_url=f"https://streams.example/{name}.mpd",
+                keyid=keyid,
+                key="00" * 16,
+            )
+
+        channels = [
+            make_channel("good", "f270e94fca33e75dd1a0dc10415c75ea"),
+            make_channel("bad", "11111111111111111111111111111111"),
+        ]
+        mpd = (
+            b'<MPD><ContentProtection '
+            b'cenc:default_KID="F270E94F-CA33-E75D-D1A0-DC10415C75EA"/>'
+            b"</MPD>"
+        )
+
+        def fake_get(url, **kwargs):
+            return FakeResponse(200, mpd, "application/dash+xml")
+
+        with patch.object(self.client.session, "get", side_effect=fake_get):
+            with TemporaryDirectory() as output_dir:
+                path = Path(output_dir) / "playlist.m3u8"
+                playlist = self.client.generate_m3u(
+                    channels, filename=str(path)
+                )
+
+        self.assertIn("https://streams.example/good.mpd", playlist)
+        self.assertNotIn("https://streams.example/bad.mpd", playlist)
+
+    def test_long_display_names_are_shortened(self):
+        client = SportzxClient(verify_streams=False)
+        channel = SportzxChannel(
+            event_title="Very Long Event Title " * 6,
+            event_id="6",
+            event_cat="Football",
+            event_name="",
+            event_time="2026-12-31 20:00:00 +0000",
+            channel_title="",
+            stream_url="https://streams.example/long.m3u8",
+        )
+
+        with TemporaryDirectory() as output_dir:
+            path = Path(output_dir) / "playlist.m3u8"
+            playlist = client.generate_m3u([channel], filename=str(path))
+
+        extinf = [
+            line for line in playlist.splitlines() if line.startswith("#EXTINF")
+        ][0]
+        title = extinf.split(",", 1)[1]
+        self.assertLessEqual(len(title), 70)
 
 
 if __name__ == "__main__":
