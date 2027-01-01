@@ -42,17 +42,39 @@ class SportzxClient:
     V4_SALT = bytes.fromhex(
         "4adba5957f758ed2c0bd05285ec384687305bdf1468ca9766eec4829354b1d07"
     )
-    LEGACY_KEY = b"6ayJ7jo@ao#pxVc%"
-    LEGACY_IV = b"HsjJTCA7jJztpL2w"
+    # AES-128-CBC key/IV pairs used by legacy payloads.
+    LEGACY_PAIRS = (
+        (b"6ayJ7jo@ao#pxVc%", b"HsjJTCA7jJztpL2w"),
+        (b"HmIcX6iHMHfI0zji", b"MZ63rk5cIGYEy0GY"),
+    )
+    # Live SportzX gateways. Used when Firebase Remote Config is unavailable.
+    DEFAULT_GATEWAYS = [
+        "https://us.bandspx.com/",
+        "https://in.dotmatrixstream.us/",
+        "https://android.onlystream.stream/",
+        "https://cdn-stream.top/",
+    ]
+    DEFAULT_TIMEZONE = "Europe/Rome"
+    EMOJI_RE = re.compile(
+        "[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\U000E0000-\U000E007F]"
+    )
 
     def __init__(
         self,
         excluded_categories: List[str] = None,
         timeout: int = 12,
         dudetv_feed_url: Optional[str] = None,
+        gateways: Optional[List[str]] = None,
     ):
         self.excluded_categories = set(c.lower() for c in (excluded_categories or []))
         self.timeout = timeout
+        env_gateways = [
+            g.strip()
+            for g in os.getenv("SPORTZX_GATEWAYS", "").split(",")
+            if g.strip()
+        ]
+        self.gateways = list(gateways or env_gateways or self.DEFAULT_GATEWAYS)
+        self.timezone_name = os.getenv("SPORTZX_TIMEZONE", self.DEFAULT_TIMEZONE)
         self.dudetv_feed_url = (
             dudetv_feed_url
             or os.getenv("SPORTZX_DUDETV_FEED_URL")
@@ -102,6 +124,12 @@ class SportzxClient:
     def _parse_event_datetime(self, value):
         if not value:
             return None
+
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            if value <= 0:
+                return None
+            seconds = value / 1000 if value > 1e11 else value
+            return datetime.fromtimestamp(seconds, tz=timezone.utc)
 
         try:
             value = str(value).strip()
@@ -199,15 +227,26 @@ class SportzxClient:
             print(f"Base64 decode error: {e}")
             return ""
 
-        try:
-            if raw and raw[0] == 4:
-                return self._decrypt_v4(raw)
-            if raw and raw[0] == 3:
-                return self._decrypt_v3(raw)
-            return self._decrypt_legacy(raw)
-        except Exception as e:
-            print(f"Decryption error: {e}")
+        if not raw:
             return ""
+
+        # Try the scheme selected by the first byte first, then fall back.
+        decoders = []
+        if raw[0] == 4:
+            decoders.append(("V4", self._decrypt_v4))
+        if raw[0] in (3, 4):
+            decoders.append(("V3", self._decrypt_v3))
+        decoders.append(("legacy", self._decrypt_legacy))
+
+        last_error = None
+        for name, decoder in decoders:
+            try:
+                return decoder(raw)
+            except Exception as e:
+                last_error = e
+        if last_error is not None:
+            print(f"Decryption error: {last_error}")
+        return ""
 
     @staticmethod
     def _rotl32(value: int, shift: int) -> int:
@@ -342,19 +381,21 @@ class SportzxClient:
     def _decrypt_legacy(self, raw: bytes) -> str:
         from Crypto.Cipher import AES
 
+        first_key = self.LEGACY_PAIRS[0][0]
         candidates = []
         if len(raw) >= 20 and raw[:4] == b"\xde\xad\xbe\xef":
-            candidates.append((raw[4:20], raw[20:]))
+            candidates.append((first_key, raw[4:20], raw[20:]))
         elif len(raw) >= 21 and raw[1:5] == b"\xde\xad\xbe\xef":
-            candidates.append((raw[5:21], raw[21:]))
+            candidates.append((first_key, raw[5:21], raw[21:]))
         elif len(raw) >= 17 and raw[0] == 2:
-            candidates.append((raw[1:17], raw[17:]))
+            candidates.append((first_key, raw[1:17], raw[17:]))
         else:
-            candidates.append((self.LEGACY_IV, raw))
+            for key, iv in self.LEGACY_PAIRS:
+                candidates.append((key, iv, raw))
 
-        for iv, ciphertext in candidates:
+        for key, iv, ciphertext in candidates:
             try:
-                plaintext = AES.new(self.LEGACY_KEY, AES.MODE_CBC, iv).decrypt(ciphertext)
+                plaintext = AES.new(key, AES.MODE_CBC, iv).decrypt(ciphertext)
                 pad = plaintext[-1] if plaintext else 0
                 if 1 <= pad <= 16:
                     plaintext = plaintext[:-pad]
@@ -365,11 +406,19 @@ class SportzxClient:
                 continue
         raise ValueError("legacy decode failed")
 
-    def _fetch_and_decrypt(self, url: str) -> dict:
+    def _fetch_and_decrypt(self, url: str):
         try:
             r = self.session.get(url, timeout=self.timeout)
             r.raise_for_status()
-            encrypted = r.json().get("data", "")
+            doc = r.json()
+            if isinstance(doc, dict):
+                encrypted = doc.get("data") or ""
+            elif isinstance(doc, str):
+                encrypted = doc
+            else:
+                encrypted = ""
+            if not isinstance(encrypted, str) or not encrypted.strip():
+                return {}
             decrypted = self._decrypt_data(encrypted)
             if not decrypted:
                 return {}
@@ -405,7 +454,6 @@ class SportzxClient:
             )
 
             print(f"Firebase Install HTTP status: {r.status_code}")
-            print(f"Firebase Install response: {r.text[:2000]}")
 
             r.raise_for_status()
 
@@ -488,14 +536,15 @@ class SportzxClient:
         info = event.get("eventInfo")
         if not isinstance(info, dict):
             info = {}
-        start_time = str(info.get("startTime") or event.get("startTime") or "")
+        start_raw = info.get("startTime") or event.get("startTime") or ""
+        start_time = "" if isinstance(start_raw, bool) else str(start_raw).strip()
 
         return SportzxChannel(
             event_title=str(event.get("title") or "Evento senza titolo"),
             event_id=str(event.get("id") or ""),
             event_cat=str(event.get("cat") or ""),
             event_name=str(info.get("eventName") or ""),
-            event_time=start_time[:16].replace("/", "-") if start_time else "",
+            event_time=start_time,
             channel_title=channel.get("title"),
             stream_url=stream_url,
             keyid=keyid,
@@ -514,10 +563,10 @@ class SportzxClient:
         for event in events:
             if not isinstance(event, dict):
                 continue
-            category = str(event.get("cat") or "")
+            category = str(event.get("cat") or "").strip()
             if (
                 not category
-                or category.lower() in self.excluded_categories
+                or self._clean_category(category).lower() in self.excluded_categories
                 or not self._is_current_or_upcoming(event)
             ):
                 continue
@@ -551,69 +600,87 @@ class SportzxClient:
             print(f"Published DUDE TV feed failed: {e}")
             return []
 
-    def get_channels(self) -> List[SportzxChannel]:
-        api_url = self._get_api_url()
+    def _fetch_channels_from_base(self, base_url: str) -> List[SportzxChannel]:
+        base_url = base_url.rstrip("/")
+        events = self._fetch_and_decrypt(f"{base_url}/events.json")
+        if not isinstance(events, list):
+            return []
+
+        valid_events = [
+            event
+            for event in events
+            if (
+                isinstance(event, dict)
+                and str(event.get("cat") or "").strip()
+                and self._clean_category(event.get("cat")).lower()
+                not in self.excluded_categories
+                and self._is_current_or_upcoming(event)
+            )
+        ]
+
         channels_list: List[SportzxChannel] = []
+        for event in valid_events:
+            event_id = event.get("id")
+            if not event_id:
+                continue
 
+            channels = None
+            for suffix in ("", "e"):
+                doc = self._fetch_and_decrypt(
+                    f"{base_url}/channels/{event_id}{suffix}.json"
+                )
+                if isinstance(doc, list):
+                    channels = doc
+                    break
+            if not channels:
+                continue
+
+            for channel in channels:
+                if not isinstance(channel, dict):
+                    continue
+                parsed = self._channel_from_data(event, channel)
+                if parsed:
+                    channels_list.append(parsed)
+
+        return channels_list
+
+    def get_channels(self) -> List[SportzxChannel]:
+        bases: List[str] = []
+        api_url = self._get_api_url()
         if api_url:
-            events_url = f"{api_url.rstrip('/')}/events.json"
-            events = self._fetch_and_decrypt(events_url)
-            if not isinstance(events, list):
-                events = []
+            bases.append(api_url)
+        for gateway in self.gateways:
+            if gateway not in bases:
+                bases.append(gateway)
 
-            valid_events = [
-                event
-                for event in events
-                if (
-                    isinstance(event, dict)
-                    and event.get("cat")
-                    and str(event["cat"]).lower() not in self.excluded_categories
-                    and self._is_current_or_upcoming(event)
-                )
-            ]
-
-            for event in valid_events:
-                event_id = event.get("id")
-                if not event_id:
-                    continue
-
-                channels = self._fetch_and_decrypt(
-                    f"{api_url.rstrip('/')}/channels/{event_id}.json"
-                )
-                if not isinstance(channels, list):
-                    continue
-
-                for channel in channels:
-                    if not isinstance(channel, dict):
-                        continue
-                    parsed = self._channel_from_data(event, channel)
-                    if parsed:
-                        channels_list.append(parsed)
-
-        if channels_list:
-            return channels_list
+        for base in bases:
+            channels_list = self._fetch_channels_from_base(base)
+            if channels_list:
+                print(f"SportzX API: {len(channels_list)} channels from {base}")
+                return channels_list
 
         print("Primary SportzX API unavailable; trying the published DUDE TV feed")
         return self._fetch_published_feed()
 
-    # ───────────────────────────────────────────────────────────────
-    # Funzione per aumentare l'orario di +1 ora (solo HH:MM)
-    # ───────────────────────────────────────────────────────────────
-    def _increase_time_by_one_hour(self, time_str: str) -> str:
-        if not time_str or len(time_str) < 5 or ':' not in time_str:
-            return time_str
+    def _clean_category(self, category: str) -> str:
+        cleaned = self.EMOJI_RE.sub("", str(category or "")).strip()
+        cleaned = re.sub(r"\s+", " ", cleaned)
+        if not cleaned:
+            return "Sportzx"
+        if cleaned.islower():
+            cleaned = cleaned[:1].upper() + cleaned[1:]
+        return cleaned
 
+    def _local_time_label(self, event_time: str) -> str:
+        start = self._parse_event_datetime(event_time)
+        if start is None:
+            return ""
         try:
-            # Prendiamo solo HH:MM (ignoriamo data se presente)
-            time_part = time_str.split()[-1][:5]  # prende l'ultima parte tipo "14:30"
-            hh, mm = map(int, time_part.split(':'))
-            if not (0 <= hh <= 23 and 0 <= mm <= 59):
-                return time_part
-
-            new_time = datetime(2000, 1, 1, hh, mm) + timedelta(hours=1)
-            return new_time.strftime("%H:%M")
-        except:
-            return time_str
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo(self.timezone_name)
+        except Exception:
+            tz = timezone(timedelta(hours=1))
+        return start.astimezone(tz).strftime("%H:%M")
 
     def generate_m3u(self,
                      channels: List[SportzxChannel],
@@ -622,26 +689,28 @@ class SportzxClient:
         lines = ["#EXTM3U", "#EXT-X-VERSION:3", ""]
 
         included = 0
+        seen_streams = set()
+        seen_tvg_ids = set()
 
         for ch in channels:
             stream_path = ch.stream_url.lower().split("?", 1)[0]
             if not ch.stream_url or not stream_path.endswith((".mpd", ".m3u8")):
                 continue
 
+            headers = (ch.headers or "").strip().lstrip("|")
+            stream_key = (ch.stream_url, headers, ch.keyid or "", ch.key or "")
+            if stream_key in seen_streams:
+                continue
+
+            seen_streams.add(stream_key)
             included += 1
 
             # Nome evento
             evento = (ch.event_title or "Evento").strip()
 
-            # Orario aumentato di +1 ora
-            orario_originale = ""
-            if ch.event_time and len(ch.event_time) >= 11:
-                parti = ch.event_time.split()
-                if len(parti) >= 2:
-                    orario_originale = parti[1][:5]
-
-            orario_aumentato = self._increase_time_by_one_hour(orario_originale)
-            orario_part = f" {orario_aumentato}" if orario_aumentato else ""
+            # Orario locale nell'evento (gestisce l'ora legale)
+            orario = self._local_time_label(ch.event_time)
+            orario_part = f" {orario}" if orario else ""
 
             # Canale tra parentesi se diverso
             canale = ""
@@ -655,10 +724,23 @@ class SportzxClient:
             # Pulizia
             nome_pulito = re.sub(r'[^\w\s\-\:\(\)\,\.\']', ' ', nome_finale).strip()
 
-            gruppo = ch.event_cat.capitalize() if ch.event_cat else "Sportzx"
+            gruppo = self._clean_category(ch.event_cat)
 
             tvg = re.sub(r'[^a-z0-9]', '', nome_pulito.lower())
-            tvg_id = tvg[:50] if tvg else f"sportzx-{ch.event_id[:8]}"
+            if tvg:
+                base_tvg_id = tvg[:50]
+            elif ch.event_id:
+                base_tvg_id = f"sportzx-{ch.event_id[:8]}"
+            else:
+                digest = hashlib.sha1(ch.stream_url.encode("utf-8")).hexdigest()
+                base_tvg_id = f"sportzx-{digest[:8]}"
+
+            tvg_id = base_tvg_id
+            suffix = 2
+            while tvg_id in seen_tvg_ids:
+                tvg_id = f"{base_tvg_id[:47]}-{suffix}"
+                suffix += 1
+            seen_tvg_ids.add(tvg_id)
 
             extinf = (
                 f'#EXTINF:-1 tvg-id="{tvg_id}" '
@@ -667,14 +749,13 @@ class SportzxClient:
             )
 
             lines.append(extinf)
-
             if ch.keyid and ch.key:
                 lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
                 lines.append(f"#KODIPROP:inputstream.adaptive.license_key={ch.keyid}:{ch.key}")
 
             stream_url = ch.stream_url
-            if ch.headers:
-                stream_url += f"|{ch.headers.lstrip('|')}"
+            if headers:
+                stream_url += f"|{headers}"
             lines.append(stream_url)
             lines.append("")
 
