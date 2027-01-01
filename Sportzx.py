@@ -792,81 +792,105 @@ class SportzxClient:
 
             if "#EXT-X-STREAM-INF" in text:
                 lines = [line.strip() for line in text.splitlines()]
-                variant = None
+                variants = []
                 for index, line in enumerate(lines):
                     if line.startswith("#EXT-X-STREAM-INF"):
                         for candidate in lines[index + 1:]:
                             if candidate and not candidate.startswith("#"):
-                                variant = candidate
+                                variants.append(urljoin(media_url, candidate))
                                 break
-                        break
-                if not variant:
+                if not variants:
                     return True
-                variant_url = urljoin(media_url, variant)
-                try:
-                    vresp = self.session.get(
-                        variant_url,
-                        headers=headers,
-                        timeout=self.timeout,
-                        stream=True,
-                        allow_redirects=True,
-                    )
-                except Exception:
-                    return True
-                try:
-                    if vresp.status_code in (403, 404):
-                        print(f"Drop stream ({vresp.status_code}): {url}")
-                        return False
-                    if vresp.status_code != 200:
+                saw_blocked = ""
+                for variant_url in variants:
+                    result = self._check_hls_variant(url, variant_url, headers)
+                    if result is True:
                         return True
-                    vbody = self._read_prefix(vresp, 65536)
-                    text = vbody.decode("utf-8", errors="ignore").lstrip("\ufeff \t\r\n")
-                    media_url = getattr(vresp, "url", None) or variant_url
-                finally:
-                    self._close_response(vresp)
-
-            segment = None
-            for line in text.splitlines():
-                line = line.strip()
-                if line and not line.startswith("#"):
-                    segment = line
-                    break
-            if not segment:
-                return True
-
-            segment_url = urljoin(media_url, segment)
-            segment_headers = dict(headers)
-            segment_headers["Range"] = "bytes=0-2047"
-            try:
-                sresp = self.session.get(
-                    segment_url,
-                    headers=segment_headers,
-                    timeout=self.timeout,
-                    stream=True,
-                    allow_redirects=True,
-                )
-            except Exception:
-                return True
-            try:
-                if sresp.status_code in (403, 404):
-                    print(f"Drop stream ({sresp.status_code}): {url}")
-                    return False
-                if sresp.status_code not in (200, 206):
-                    return True
-                prefix = self._read_prefix(sresp, 2048)
-                if self._is_placeholder_image(
-                    prefix, sresp.headers.get("Content-Type", "")
-                ):
-                    print(f"Drop stream (placeholder image): {url}")
+                    if result == "image":
+                        print(f"Drop stream (placeholder image): {url}")
+                        return False
+                    if isinstance(result, str) and result.startswith("blocked:"):
+                        saw_blocked = result.split(":", 1)[1]
+                if saw_blocked:
+                    print(f"Drop stream ({saw_blocked}): {url}")
                     return False
                 return True
-            finally:
-                self._close_response(sresp)
+
+            result = self._check_hls_media(url, media_url, text, headers)
+            if result == "image":
+                print(f"Drop stream (placeholder image): {url}")
+                return False
+            if isinstance(result, str) and result.startswith("blocked:"):
+                print(f"Drop stream ({result.split(':', 1)[1]}): {url}")
+                return False
+            return True
         except Exception as e:
             print(f"Stream check skipped {url}: {e}")
             return True
         finally:
             self._close_response(resp)
+
+    def _check_hls_media(self, url, media_url, text, headers):
+        segment = None
+        for line in text.splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                segment = line
+                break
+        if not segment:
+            return None
+
+        segment_url = urljoin(media_url, segment)
+        segment_headers = dict(headers)
+        segment_headers["Range"] = "bytes=0-2047"
+        try:
+            sresp = self.session.get(
+                segment_url,
+                headers=segment_headers,
+                timeout=self.timeout,
+                stream=True,
+                allow_redirects=True,
+            )
+        except Exception:
+            return None
+        try:
+            if sresp.status_code in (403, 404):
+                return f"blocked:{sresp.status_code}"
+            if sresp.status_code not in (200, 206):
+                return None
+            prefix = self._read_prefix(sresp, 2048)
+            if self._is_placeholder_image(
+                prefix, sresp.headers.get("Content-Type", "")
+            ):
+                return "image"
+            return True
+        finally:
+            self._close_response(sresp)
+
+    def _check_hls_variant(self, url, variant_url, headers):
+        try:
+            vresp = self.session.get(
+                variant_url,
+                headers=headers,
+                timeout=self.timeout,
+                stream=True,
+                allow_redirects=True,
+            )
+        except Exception:
+            return None
+        try:
+            if vresp.status_code in (403, 404):
+                return f"blocked:{vresp.status_code}"
+            if vresp.status_code != 200:
+                return None
+            vbody = self._read_prefix(vresp, 65536)
+            text = vbody.decode("utf-8", errors="ignore").lstrip("\ufeff \t\r\n")
+            if not text.startswith("#EXTM3U"):
+                return None
+            media_url = getattr(vresp, "url", None) or variant_url
+            return self._check_hls_media(url, media_url, text, headers)
+        finally:
+            self._close_response(vresp)
 
     def _write_epg(self, entries, filename: str, generic_logo: str) -> None:
         root = ET.Element("tv", {"generator-info-name": "sportzx"})
@@ -920,8 +944,12 @@ class SportzxClient:
         seen_streams = set()
 
         for ch in channels:
-            stream_path = ch.stream_url.lower().split("?", 1)[0]
-            if not ch.stream_url or not stream_path.endswith((".mpd", ".m3u8")):
+            stream_url_lower = ch.stream_url.lower()
+            stream_path = stream_url_lower.split("?", 1)[0]
+            if not ch.stream_url or not (
+                stream_path.endswith((".mpd", ".m3u8"))
+                or ".m3u8" in stream_url_lower.split("|", 1)[0]
+            ):
                 continue
 
             headers = (ch.headers or "").strip().lstrip("|")
