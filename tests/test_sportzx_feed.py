@@ -324,6 +324,62 @@ class SportzxFeedTests(unittest.TestCase):
         self.assertIn('programme start="20261231200000 +0000"', epg)
         self.assertIn("Good", epg)
 
+    def test_playlist_keeps_hls_with_query_extension_and_next_variant(self):
+        channel = SportzxChannel(
+            event_title="Multi",
+            event_id="1",
+            event_cat="NFL",
+            event_name="",
+            event_time="2026-12-31 20:00:00 +0000",
+            channel_title="",
+            stream_url=(
+                "https://streams.example/playlist/1/load?&.m3u8"
+                "|Referer=https://gooz.aapmains.net"
+            ),
+        )
+        master = (
+            "#EXTM3U\n"
+            "#EXT-X-STREAM-INF:BANDWIDTH=1\n"
+            "https://streams.example/bad.m3u8\n"
+            "#EXT-X-STREAM-INF:BANDWIDTH=2\n"
+            "https://streams.example/good.m3u8\n"
+        )
+        responses = {
+            "https://streams.example/playlist/1/load?&.m3u8": FakeResponse(
+                200,
+                master.encode(),
+                "application/vnd.apple.mpegurl",
+                "https://streams.example/playlist/1/load?&.m3u8",
+            ),
+            "https://streams.example/bad.m3u8": FakeResponse(
+                404, b"not found", "text/plain"
+            ),
+            "https://streams.example/good.m3u8": FakeResponse(
+                200,
+                b"#EXTM3U\n#EXTINF:4,\ngood.ts\n",
+                "application/vnd.apple.mpegurl",
+                "https://streams.example/good.m3u8",
+            ),
+            "https://streams.example/good.ts": FakeResponse(
+                206, b"\x00\x00\x00\x18styp" + b"0" * 16, "video/mp2t"
+            ),
+        }
+
+        def fake_get(url, **kwargs):
+            return responses[url]
+
+        with patch.object(self.client.session, "get", side_effect=fake_get):
+            with TemporaryDirectory() as output_dir:
+                path = Path(output_dir) / "playlist.m3u8"
+                playlist = self.client.generate_m3u(
+                    [channel], filename=str(path)
+                )
+
+        self.assertIn(
+            "https://streams.example/playlist/1/load?&.m3u8", playlist
+        )
+        self.assertIn("|Referer=https://gooz.aapmains.net", playlist)
+
 
 if __name__ == "__main__":
     unittest.main()
