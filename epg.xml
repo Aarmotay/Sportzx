@@ -1,60 +1,132 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="sportzx">
-  <channel id="d3t200845tsportsfhd">
-    <display-name lang="en">D3 T20 08:45 (T SPORTS FHD)</display-name>
+  <channel id="burnleyvssheffieldutd1830daznsportsfhd">
+    <display-name lang="en">Burnley vs Sheffield Utd 18:30 (DAZN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101074500 +0000" stop="20270101170000 +0000" channel="d3t200845tsportsfhd">
-    <title lang="en">D3 T20</title>
-    <category lang="en">Cricket</category>
+  <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830daznsportsfhd">
+    <title lang="en">Burnley vs Sheffield Utd</title>
+    <category lang="en">Championship</category>
   </programme>
-  <channel id="d3t200845tsportsaq">
-    <display-name lang="en">D3 T20 08:45 (T SPORTS - AQ)</display-name>
+  <channel id="burnleyvssheffieldutd1830paramountfhd">
+    <display-name lang="en">Burnley vs Sheffield Utd 18:30 (PARAMOUNT  FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101074500 +0000" stop="20270101170000 +0000" channel="d3t200845tsportsaq">
-    <title lang="en">D3 T20</title>
-    <category lang="en">Cricket</category>
+  <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830paramountfhd">
+    <title lang="en">Burnley vs Sheffield Utd</title>
+    <category lang="en">Championship</category>
   </programme>
-  <channel id="d3t200845tsportsbdix">
-    <display-name lang="en">D3 T20 08:45 (T SPORTS BDIX)</display-name>
+  <channel id="burnleyvssheffieldutd1830beinenglishfhd">
+    <display-name lang="en">Burnley vs Sheffield Utd 18:30 (beIN ENGLISH FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101074500 +0000" stop="20270101170000 +0000" channel="d3t200845tsportsbdix">
-    <title lang="en">D3 T20</title>
-    <category lang="en">Cricket</category>
+  <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830beinenglishfhd">
+    <title lang="en">Burnley vs Sheffield Utd</title>
+    <category lang="en">Championship</category>
   </programme>
-  <channel id="brisbaneheatvshobarthurricanes0915willowfhd">
-    <display-name lang="en">Brisbane Heat vs Hobart Hurricanes 09:15 (WILLOW FHD)</display-name>
+  <channel id="burnleyvssheffieldutd1830cbsnetworkfhd">
+    <display-name lang="en">Burnley vs Sheffield Utd 18:30 (CBS NETWORK FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101081500 +0000" stop="20270101121500 +0000" channel="brisbaneheatvshobarthurricanes0915willowfhd">
-    <title lang="en">Brisbane Heat vs Hobart Hurricanes</title>
-    <category lang="en">BBL</category>
+  <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830cbsnetworkfhd">
+    <title lang="en">Burnley vs Sheffield Utd</title>
+    <category lang="en">Championship</category>
   </programme>
-  <channel id="brisbaneheatvshobarthurricanes0915fancodefhd">
-    <display-name lang="en">Brisbane Heat vs Hobart Hurricanes 09:15 (FANCODE FHD)</display-name>
+  <channel id="burnleyvssheffieldutd1830lowquality">
+    <display-name lang="en">Burnley vs Sheffield Utd 18:30 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101081500 +0000" stop="20270101121500 +0000" channel="brisbaneheatvshobarthurricanes0915fancodefhd">
-    <title lang="en">Brisbane Heat vs Hobart Hurricanes</title>
-    <category lang="en">BBL</category>
+  <programme start="20270101173000 +0000" stop="20270101193500 +0000" channel="burnleyvssheffieldutd1830lowquality">
+    <title lang="en">Burnley vs Sheffield Utd</title>
+    <category lang="en">Championship</category>
   </programme>
-  <channel id="brisbaneheatvshobarthurricanes0915willowalt">
-    <display-name lang="en">Brisbane Heat vs Hobart Hurricanes 09:15 (WILLOW ALT)</display-name>
+  <channel id="alnassrvsalhilal1730daznsportsfhd">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (DAZN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101081500 +0000" stop="20270101121500 +0000" channel="brisbaneheatvshobarthurricanes0915willowalt">
-    <title lang="en">Brisbane Heat vs Hobart Hurricanes</title>
-    <category lang="en">BBL</category>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730daznsportsfhd">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
   </programme>
-  <channel id="brisbaneheatvshobarthurricanes0915skycricketfhd">
-    <display-name lang="en">Brisbane Heat vs Hobart Hurricanes 09:15 (SKY CRICKET FHD)</display-name>
+  <channel id="alnassrvsalhilal1730foxsportsfhd">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101081500 +0000" stop="20270101121500 +0000" channel="brisbaneheatvshobarthurricanes0915skycricketfhd">
-    <title lang="en">Brisbane Heat vs Hobart Hurricanes</title>
-    <category lang="en">BBL</category>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxsportsfhd">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alnassrvsalhilal1730foxdeportes">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX DEPORTES)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxdeportes">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alnassrvsalhilal1730sportdigitalfussball">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (SportDigital Fussball)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730sportdigitalfussball">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alnassrvsalhilal1730foxsportshd">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (FOX SPORTS HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730foxsportshd">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alnassrvsalhilal1730tahmanyahaq">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (TAHMANYAH - AQ)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730tahmanyahaq">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alnassrvsalhilal1730tahmanyahhd">
+    <display-name lang="en">Al-Nassr vs Al-Hilal 17:30 (TAHMANYAH HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101163000 +0000" stop="20270101183500 +0000" channel="alnassrvsalhilal1730tahmanyahhd">
+    <title lang="en">Al-Nassr vs Al-Hilal</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="notredamevsiowa1800hbomaxfhd">
+    <display-name lang="en">Notre Dame vs Iowa 18:00 (HBO MAX FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101170000 +0000" stop="20270101203000 +0000" channel="notredamevsiowa1800hbomaxfhd">
+    <title lang="en">Notre Dame vs Iowa</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="notredamevsiowa1800hbomaxes">
+    <display-name lang="en">Notre Dame vs Iowa 18:00 (HBO MAX (ES))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101170000 +0000" stop="20270101203000 +0000" channel="notredamevsiowa1800hbomaxes">
+    <title lang="en">Notre Dame vs Iowa</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="notredamevsiowa1800server1hd">
+    <display-name lang="en">Notre Dame vs Iowa 18:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101170000 +0000" stop="20270101203000 +0000" channel="notredamevsiowa1800server1hd">
+    <title lang="en">Notre Dame vs Iowa</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="notredamevsiowa1800lowquality">
+    <display-name lang="en">Notre Dame vs Iowa 18:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101170000 +0000" stop="20270101203000 +0000" channel="notredamevsiowa1800lowquality">
+    <title lang="en">Notre Dame vs Iowa</title>
+    <category lang="en">NCAA</category>
   </programme>
   <channel id="wwe0200tsnsports">
     <display-name lang="en">WWE 02:00 (TSN SPORTS)</display-name>
@@ -72,14 +144,6 @@
     <title lang="en">WWE</title>
     <category lang="en">WWE</category>
   </programme>
-  <channel id="bigbashleague0915willowfhd">
-    <display-name lang="en">Big Bash League 09:15 (WILLOW FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915willowfhd">
-    <title lang="en">Big Bash League</title>
-    <category lang="en">BBL</category>
-  </programme>
   <channel id="bigbashleague0915foxsportsfhd">
     <display-name lang="en">Big Bash League 09:15 (FOX SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -93,14 +157,6 @@
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
   <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915fancodefhd">
-    <title lang="en">Big Bash League</title>
-    <category lang="en">BBL</category>
-  </programme>
-  <channel id="bigbashleague0915willowalt">
-    <display-name lang="en">Big Bash League 09:15 (WILLOW ALT)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915willowalt">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -127,30 +183,6 @@
   <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915eurosporthd">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
-  </programme>
-  <channel id="bigbashleague0915lowquality">
-    <display-name lang="en">Big Bash League 09:15 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915lowquality">
-    <title lang="en">Big Bash League</title>
-    <category lang="en">BBL</category>
-  </programme>
-  <channel id="onefridayfights1430beinsportsfhd">
-    <display-name lang="en">ONE Friday Fights 14:30 (beIN SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101133000 +0000" stop="20270101163000 +0000" channel="onefridayfights1430beinsportsfhd">
-    <title lang="en">ONE Friday Fights</title>
-    <category lang="en">Boxing</category>
-  </programme>
-  <channel id="onefridayfights1430onefridayfightsfhd">
-    <display-name lang="en">ONE Friday Fights 14:30 (One Friday Fights FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101133000 +0000" stop="20270101163000 +0000" channel="onefridayfights1430onefridayfightsfhd">
-    <title lang="en">ONE Friday Fights</title>
-    <category lang="en">Boxing</category>
   </programme>
   <channel id="wwesmackdownfriday0200usatvfhd">
     <display-name lang="en">WWE Smackdown Friday 02:00 (USA TV FHD)</display-name>
@@ -184,43 +216,99 @@
     <title lang="en">Garcia vs Benn</title>
     <category lang="en">NFL</category>
   </programme>
-  <channel id="millwallvswolves1330beinenglishfhd">
-    <display-name lang="en">Millwall vs Wolves 13:30 (beIN ENGLISH FHD)</display-name>
+  <channel id="wakeforestvstexas0200tsnsportsfhd">
+    <display-name lang="en">Wake Forest vs Texas 02:00 (TSN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101123000 +0000" stop="20270101143500 +0000" channel="millwallvswolves1330beinenglishfhd">
-    <title lang="en">Millwall vs Wolves</title>
-    <category lang="en">Championship</category>
+  <programme start="20270102010000 +0000" stop="20270102043000 +0000" channel="wakeforestvstexas0200tsnsportsfhd">
+    <title lang="en">Wake Forest vs Texas</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="millwallvswolves1330skysportsepl">
-    <display-name lang="en">Millwall vs Wolves 13:30 (SKY SPORTS EPL)</display-name>
+  <channel id="wakeforestvstexas0200tsn3sportsfhd">
+    <display-name lang="en">Wake Forest vs Texas 02:00 (TSN 3 SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101123000 +0000" stop="20270101143500 +0000" channel="millwallvswolves1330skysportsepl">
-    <title lang="en">Millwall vs Wolves</title>
-    <category lang="en">Championship</category>
+  <programme start="20270102010000 +0000" stop="20270102043000 +0000" channel="wakeforestvstexas0200tsn3sportsfhd">
+    <title lang="en">Wake Forest vs Texas</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="millwallvswolves1330skytopevent">
-    <display-name lang="en">Millwall vs Wolves 13:30 (SKY TOP EVENT)</display-name>
+  <channel id="raptorsvsclippers0130tsnsportsfhd">
+    <display-name lang="en">Raptors vs Clippers 01:30 (TSN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101123000 +0000" stop="20270101143500 +0000" channel="millwallvswolves1330skytopevent">
-    <title lang="en">Millwall vs Wolves</title>
-    <category lang="en">Championship</category>
+  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130tsnsportsfhd">
+    <title lang="en">Raptors vs Clippers</title>
+    <category lang="en">NBA</category>
   </programme>
-  <channel id="dartspdc1345sport1fhd">
-    <display-name lang="en">DARTS PDC 13:45 (SPORT 1 FHD)</display-name>
+  <channel id="raptorsvsclippers0130tsn5sportsfhd">
+    <display-name lang="en">Raptors vs Clippers 01:30 (TSN 5 SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101124500 +0000" stop="20270101170000 +0000" channel="dartspdc1345sport1fhd">
+  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130tsn5sportsfhd">
+    <title lang="en">Raptors vs Clippers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="leedsvseverton2100fubosportsfhd">
+    <display-name lang="en">Leeds vs Everton 21:00 (FUBO SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101200000 +0000" stop="20270101220500 +0000" channel="leedsvseverton2100fubosportsfhd">
+    <title lang="en">Leeds vs Everton</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="leedsvseverton2100skysportsdeen">
+    <display-name lang="en">Leeds vs Everton 21:00 (SKY SPORTS (DE EN))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101200000 +0000" stop="20270101220500 +0000" channel="leedsvseverton2100skysportsdeen">
+    <title lang="en">Leeds vs Everton</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="leedsvseverton2100skysportsplen">
+    <display-name lang="en">Leeds vs Everton 21:00 (SKY SPORTS PL (EN))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101200000 +0000" stop="20270101220500 +0000" channel="leedsvseverton2100skysportsplen">
+    <title lang="en">Leeds vs Everton</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="leedsvseverton2100skytopevent">
+    <display-name lang="en">Leeds vs Everton 21:00 (SKY TOP EVENT)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101200000 +0000" stop="20270101220500 +0000" channel="leedsvseverton2100skytopevent">
+    <title lang="en">Leeds vs Everton</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="dartspdc2015daznsportsen">
+    <display-name lang="en">DARTS PDC 20:15 (DAZN SPORTS (EN))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101191500 +0000" stop="20270101223000 +0000" channel="dartspdc2015daznsportsen">
     <title lang="en">DARTS PDC</title>
     <category lang="en">Darts</category>
   </programme>
-  <channel id="dartspdc1345novasportfhd">
-    <display-name lang="en">DARTS PDC 13:45 (NOVA SPORT FHD)</display-name>
+  <channel id="dartspdc2015daznsportsde">
+    <display-name lang="en">DARTS PDC 20:15 (DAZN SPORTS (DE))</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270101124500 +0000" stop="20270101170000 +0000" channel="dartspdc1345novasportfhd">
+  <programme start="20270101191500 +0000" stop="20270101223000 +0000" channel="dartspdc2015daznsportsde">
+    <title lang="en">DARTS PDC</title>
+    <category lang="en">Darts</category>
+  </programme>
+  <channel id="dartspdc2015sport1fhd">
+    <display-name lang="en">DARTS PDC 20:15 (SPORT 1 FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101191500 +0000" stop="20270101223000 +0000" channel="dartspdc2015sport1fhd">
+    <title lang="en">DARTS PDC</title>
+    <category lang="en">Darts</category>
+  </programme>
+  <channel id="dartspdc2015novasportfhd">
+    <display-name lang="en">DARTS PDC 20:15 (NOVA SPORT FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101191500 +0000" stop="20270101223000 +0000" channel="dartspdc2015novasportfhd">
     <title lang="en">DARTS PDC</title>
     <category lang="en">Darts</category>
   </programme>
