@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tv generator-info-name="sportzx">
+  <channel id="wwe0200tsnsports">
+    <display-name lang="en">WWE 02:00 (TSN SPORTS)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270107010000 +0000" stop="20270107033000 +0000" channel="wwe0200tsnsports">
+    <title lang="en">WWE</title>
+    <category lang="en">WWE</category>
+  </programme>
+  <channel id="wwe0200foxsportspremium">
+    <display-name lang="en">WWE 02:00 (Fox Sports Premium)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270107010000 +0000" stop="20270107033000 +0000" channel="wwe0200foxsportspremium">
+    <title lang="en">WWE</title>
+    <category lang="en">WWE</category>
+  </programme>
+  <channel id="bigbashleague0600tensportshd">
+    <display-name lang="en">Big Bash League 06:00 (TEN SPORTS HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101050000 +0000" stop="20270101090000 +0000" channel="bigbashleague0600tensportshd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="bigbashleague0600ptvsportshd">
+    <display-name lang="en">Big Bash League 06:00 (PTV SPORTS HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101050000 +0000" stop="20270101090000 +0000" channel="bigbashleague0600ptvsportshd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="bigbashleague0600eurosporthd">
+    <display-name lang="en">Big Bash League 06:00 (EUROSPORT HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101050000 +0000" stop="20270101090000 +0000" channel="bigbashleague0600eurosporthd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="onefridayfights1430beinsportsfhd">
+    <display-name lang="en">ONE Friday Fights 14:30 (beIN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101133000 +0000" stop="20270101163000 +0000" channel="onefridayfights1430beinsportsfhd">
+    <title lang="en">ONE Friday Fights</title>
+    <category lang="en">Boxing</category>
+  </programme>
+  <channel id="onefridayfights1430onefridayfightsfhd">
+    <display-name lang="en">ONE Friday Fights 14:30 (One Friday Fights FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101133000 +0000" stop="20270101163000 +0000" channel="onefridayfights1430onefridayfightsfhd">
+    <title lang="en">ONE Friday Fights</title>
+    <category lang="en">Boxing</category>
+  </programme>
+  <channel id="wwesmackdownfriday0200usatvfhd">
+    <display-name lang="en">WWE Smackdown Friday 02:00 (USA TV FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102010000 +0000" stop="20270102033000 +0000" channel="wwesmackdownfriday0200usatvfhd">
+    <title lang="en">WWE Smackdown Friday</title>
+    <category lang="en">WWE</category>
+  </programme>
+  <channel id="southafricavsengland0930default">
+    <display-name lang="en">South Africa vs England 09:30 (Default)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103083000 +0000" stop="20270103163000 +0000" channel="southafricavsengland0930default">
+    <title lang="en">South Africa vs England</title>
+    <category lang="en">Cricket</category>
+  </programme>
+  <channel id="bengalsvsravens0215primevideofhd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (PRIME VIDEO FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215primevideofhd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215primevisionfhd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (PRIME VISION FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215primevisionfhd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215tnfenespanol">
+    <display-name lang="en">Bengals vs Ravens 02:15 (TNF EN ESPANOL)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215tnfenespanol">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215tsnsportsfhd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (TSN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215tsnsportsfhd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215primevideoalt">
+    <display-name lang="en">Bengals vs Ravens 02:15 (PRIME VIDEO ALT)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215primevideoalt">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215skytopevent">
+    <display-name lang="en">Bengals vs Ravens 02:15 (SKY TOP EVENT)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215skytopevent">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215tsn4sportsfhd">
+    <display-name lang="en">Bengals vs Ravens 02:15 (TSN 4 SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215tsn4sportsfhd">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215hdquality">
+    <display-name lang="en">Bengals vs Ravens 02:15 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215hdquality">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="bengalsvsravens0215lowquality">
+    <display-name lang="en">Bengals vs Ravens 02:15 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101011500 +0000" stop="20270101044500 +0000" channel="bengalsvsravens0215lowquality">
+    <title lang="en">Bengals vs Ravens</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="garciavsbenn1855redzonetsnfhd">
+    <display-name lang="en">Garcia vs Benn 18:55 (REDZONE TSN FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103175500 +0000" stop="20270104000000 +0000" channel="garciavsbenn1855redzonetsnfhd">
+    <title lang="en">Garcia vs Benn</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="garciavsbenn1855nflkonferenzweek15">
+    <display-name lang="en">Garcia vs Benn 18:55 (NFL Konferenz - Week 15)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103175500 +0000" stop="20270104000000 +0000" channel="garciavsbenn1855nflkonferenzweek15">
+    <title lang="en">Garcia vs Benn</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="missourivsbaylor0130espnsportshd">
+    <display-name lang="en">Missouri vs Baylor 01:30 (ESPN SPORTS HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101003000 +0000" stop="20270101040000 +0000" channel="missourivsbaylor0130espnsportshd">
+    <title lang="en">Missouri vs Baylor</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="missourivsbaylor0130lowquality">
+    <display-name lang="en">Missouri vs Baylor 01:30 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101003000 +0000" stop="20270101040000 +0000" channel="missourivsbaylor0130lowquality">
+    <title lang="en">Missouri vs Baylor</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="pelicansvslakers0200lakerscamfhd">
+    <display-name lang="en">Pelicans vs Lakers 02:00 (LAKERS CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200lakerscamfhd">
+    <title lang="en">Pelicans vs Lakers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="pelicansvslakers0200pelicanscamfhd">
+    <display-name lang="en">Pelicans vs Lakers 02:00 (PELICANS CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200pelicanscamfhd">
+    <title lang="en">Pelicans vs Lakers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="pelicansvslakers0200hdquality">
+    <display-name lang="en">Pelicans vs Lakers 02:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200hdquality">
+    <title lang="en">Pelicans vs Lakers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="pelicansvslakers0200lowquality">
+    <display-name lang="en">Pelicans vs Lakers 02:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="pelicansvslakers0200lowquality">
+    <title lang="en">Pelicans vs Lakers</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="thundervsheat0200heatcamfhd">
+    <display-name lang="en">Thunder vs Heat 02:00 (HEAT CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="thundervsheat0200heatcamfhd">
+    <title lang="en">Thunder vs Heat</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="thundervsheat0200thundercamfhd">
+    <display-name lang="en">Thunder vs Heat 02:00 (THUNDER CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="thundervsheat0200thundercamfhd">
+    <title lang="en">Thunder vs Heat</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="thundervsheat0200hdquality">
+    <display-name lang="en">Thunder vs Heat 02:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="thundervsheat0200hdquality">
+    <title lang="en">Thunder vs Heat</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="thundervsheat0200lowquality">
+    <display-name lang="en">Thunder vs Heat 02:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="thundervsheat0200lowquality">
+    <title lang="en">Thunder vs Heat</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="sunsvsknicks0300knickscamfhd">
+    <display-name lang="en">Suns vs Knicks 03:00 (KNICKS CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300knickscamfhd">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="sunsvsknicks0300sunscamfhd">
+    <display-name lang="en">Suns vs Knicks 03:00 (SUNS CAM. FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300sunscamfhd">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="sunsvsknicks0300fhdquality">
+    <display-name lang="en">Suns vs Knicks 03:00 (FHD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300fhdquality">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="sunsvsknicks0300lowquality">
+    <display-name lang="en">Suns vs Knicks 03:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="sunsvsknicks0300lowquality">
+    <title lang="en">Suns vs Knicks</title>
+    <category lang="en">NBA</category>
+  </programme>
+  <channel id="mammothvsavalanche0000premiersportsfhd">
+    <display-name lang="en">Mammoth vs Avalanche 00:00 (PREMIER SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20261231230000 +0000" stop="20270101020000 +0000" channel="mammothvsavalanche0000premiersportsfhd">
+    <title lang="en">Mammoth vs Avalanche</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="mammothvsavalanche0000lowquality">
+    <display-name lang="en">Mammoth vs Avalanche 00:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20261231230000 +0000" stop="20270101020000 +0000" channel="mammothvsavalanche0000lowquality">
+    <title lang="en">Mammoth vs Avalanche</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="flamesvsjets0200lowquality">
+    <display-name lang="en">Flames vs Jets 02:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="flamesvsjets0200lowquality">
+    <title lang="en">Flames vs Jets</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="starsvsrangers0300primevideofhd">
+    <display-name lang="en">Stars vs Rangers 03:00 (PRIME VIDEO FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="starsvsrangers0300primevideofhd">
+    <title lang="en">Stars vs Rangers</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="starsvsrangers0300fhdquality">
+    <display-name lang="en">Stars vs Rangers 03:00 (FHD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="starsvsrangers0300fhdquality">
+    <title lang="en">Stars vs Rangers</title>
+    <category lang="en">NHL</category>
+  </programme>
+  <channel id="czechiau20vscanadau200000tsnsportsfhd">
+    <display-name lang="en">Czechia U20 vs Canada U20 00:00 (TSN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20261231230000 +0000" stop="20270101020000 +0000" channel="czechiau20vscanadau200000tsnsportsfhd">
+    <title lang="en">Czechia U20 vs Canada U20</title>
+    <category lang="en">IIHF World</category>
+  </programme>
+</tv>
