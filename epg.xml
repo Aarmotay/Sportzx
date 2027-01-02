@@ -1,12 +1,204 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="sportzx">
-  <channel id="wwenxt0200sportzxlive">
-    <display-name lang="en">WWE NXT 02:00 (SportzX Live)</display-name>
+  <channel id="rayovallecanovsatlticomadrid1400daznmultiaudio">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (DAZN (Multi-Audio))</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270106010000 +0000" stop="20270106030000 +0000" channel="wwenxt0200sportzxlive">
-    <title lang="en">WWE NXT</title>
-    <category lang="en">WWE</category>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400daznmultiaudio">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400beinenglishfhd">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (beIN ENGLISH FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400beinenglishfhd">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400dsportsfhd">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (D SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400dsportsfhd">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400cazetvfhd">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (CAZE TV FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400cazetvfhd">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400beinlaligafhd">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (beIN LaLiga FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400beinlaligafhd">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400espndeporteshd">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (ESPN DEPORTES HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400espndeporteshd">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="rayovallecanovsatlticomadrid1400lowquality">
+    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400lowquality">
+    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="fiorentinavslazio1500daznsportsenit">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (DAZN SPORTS (EN IT))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500daznsportsenit">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500paramountenit">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (PARAMOUNT  (EN IT))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500paramountenit">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500fubosportsfhd">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (FUBO SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500fubosportsfhd">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500peacocktves">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (PEACOCK TV (ES))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500peacocktves">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500daznitaliafhd">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (DAZN ITALIA FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500daznitaliafhd">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500beinenglishfhd">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (beIN ENGLISH FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500beinenglishfhd">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500cbsnetwork">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (CBS NETWORK)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500cbsnetwork">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500sport1czfhd">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (SPORT 1 CZ FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500sport1czfhd">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="fiorentinavslazio1500lowquality">
+    <display-name lang="en">Fiorentina vs Lazio 15:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500lowquality">
+    <title lang="en">Fiorentina vs Lazio</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500daznsportsenit">
+    <display-name lang="en">Torino vs Venezia 15:00 (DAZN SPORTS (EN IT))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500daznsportsenit">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500paramountfhd">
+    <display-name lang="en">Torino vs Venezia 15:00 (PARAMOUNT  FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500paramountfhd">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500fubosportsfhd">
+    <display-name lang="en">Torino vs Venezia 15:00 (FUBO SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500fubosportsfhd">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500peacocktves">
+    <display-name lang="en">Torino vs Venezia 15:00 (PEACOCK TV (ES))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500peacocktves">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500daznitaliafhd">
+    <display-name lang="en">Torino vs Venezia 15:00 (DAZN ITALIA FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500daznitaliafhd">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="torinovsvenezia1500lowquality">
+    <display-name lang="en">Torino vs Venezia 15:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500lowquality">
+    <title lang="en">Torino vs Venezia</title>
+    <category lang="en">Serie A</category>
+  </programme>
+  <channel id="alfaisalyvsalriyadh1430hdquality">
+    <display-name lang="en">Al Faisaly vs Al-Riyadh 14:30 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102133000 +0000" stop="20270102153500 +0000" channel="alfaisalyvsalriyadh1430hdquality">
+    <title lang="en">Al Faisaly vs Al-Riyadh</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="alfaisalyvsalriyadh1430lowquality">
+    <display-name lang="en">Al Faisaly vs Al-Riyadh 14:30 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102133000 +0000" stop="20270102153500 +0000" channel="alfaisalyvsalriyadh1430lowquality">
+    <title lang="en">Al Faisaly vs Al-Riyadh</title>
+    <category lang="en">Pro League</category>
+  </programme>
+  <channel id="eibarvsrealsociedadb1400laligahypermotiones">
+    <display-name lang="en">Eibar vs Real Sociedad B 14:00 (Laliga Hypermotion ES)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="eibarvsrealsociedadb1400laligahypermotiones">
+    <title lang="en">Eibar vs Real Sociedad B</title>
+    <category lang="en">LaLiga 2</category>
   </programme>
   <channel id="wwe0200tsnsports">
     <display-name lang="en">WWE 02:00 (TSN SPORTS)</display-name>
@@ -24,11 +216,19 @@
     <title lang="en">WWE</title>
     <category lang="en">WWE</category>
   </programme>
-  <channel id="bigbashleague0915foxsportsfhd">
-    <display-name lang="en">Big Bash League 09:15 (FOX SPORTS FHD)</display-name>
+  <channel id="bigbashleague0915willowfhd">
+    <display-name lang="en">Big Bash League 09:15 (WILLOW FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915foxsportsfhd">
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915willowfhd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="bigbashleague0915foxcricketfhd">
+    <display-name lang="en">Big Bash League 09:15 (FOX CRICKET FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915foxcricketfhd">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -36,7 +236,23 @@
     <display-name lang="en">Big Bash League 09:15 (FANCODE FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915fancodefhd">
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915fancodefhd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="bigbashleague0915skycricketfhd">
+    <display-name lang="en">Big Bash League 09:15 (SKY CRICKET FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915skycricketfhd">
+    <title lang="en">Big Bash League</title>
+    <category lang="en">BBL</category>
+  </programme>
+  <channel id="bigbashleague0915willowalt">
+    <display-name lang="en">Big Bash League 09:15 (WILLOW ALT)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915willowalt">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -44,7 +260,7 @@
     <display-name lang="en">Big Bash League 09:15 (TEN SPORTS HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915tensportshd">
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915tensportshd">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -52,7 +268,7 @@
     <display-name lang="en">Big Bash League 09:15 (PTV SPORTS HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915ptvsportshd">
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915ptvsportshd">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -60,7 +276,7 @@
     <display-name lang="en">Big Bash League 09:15 (EUROSPORT HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102081500 +0000" stop="20270102121500 +0000" channel="bigbashleague0915eurosporthd">
+  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915eurosporthd">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -80,6 +296,30 @@
     <title lang="en">South Africa vs England</title>
     <category lang="en">Cricket</category>
   </programme>
+  <channel id="losangeleschargers0200tsnsportsfhd">
+    <display-name lang="en">Los Angeles Chargers 02:00 (TSN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200tsnsportsfhd">
+    <title lang="en">Los Angeles Chargers</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="losangeleschargers0200skytopevent">
+    <display-name lang="en">Los Angeles Chargers 02:00 (SKY TOP EVENT)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200skytopevent">
+    <title lang="en">Los Angeles Chargers</title>
+    <category lang="en">NFL</category>
+  </programme>
+  <channel id="losangeleschargers0200tsn4sportsfhd">
+    <display-name lang="en">Los Angeles Chargers 02:00 (TSN 4 SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200tsn4sportsfhd">
+    <title lang="en">Los Angeles Chargers</title>
+    <category lang="en">NFL</category>
+  </programme>
   <channel id="garciavsbenn1855redzonetsnfhd">
     <display-name lang="en">Garcia vs Benn 18:55 (REDZONE TSN FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -95,5 +335,109 @@
   <programme start="20270103175500 +0000" stop="20270104000000 +0000" channel="garciavsbenn1855nflkonferenzweek15">
     <title lang="en">Garcia vs Benn</title>
     <category lang="en">NFL</category>
+  </programme>
+  <channel id="golazoshow1555peacocktvfhd">
+    <display-name lang="en">Golazo Show 15:55 (PEACOCK TV FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102145500 +0000" stop="20270102171000 +0000" channel="golazoshow1555peacocktvfhd">
+    <title lang="en">Golazo Show</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="arsenalvsipswich1600hdquality">
+    <display-name lang="en">Arsenal vs Ipswich 16:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="arsenalvsipswich1600hdquality">
+    <title lang="en">Arsenal vs Ipswich</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="arsenalvsipswich1600lowquality">
+    <display-name lang="en">Arsenal vs Ipswich 16:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="arsenalvsipswich1600lowquality">
+    <title lang="en">Arsenal vs Ipswich</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="brentfordvscrystalpalace1600hdquality">
+    <display-name lang="en">Brentford vs Crystal Palace 16:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="brentfordvscrystalpalace1600hdquality">
+    <title lang="en">Brentford vs Crystal Palace</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="brentfordvscrystalpalace1600lowquality">
+    <display-name lang="en">Brentford vs Crystal Palace 16:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="brentfordvscrystalpalace1600lowquality">
+    <title lang="en">Brentford vs Crystal Palace</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="liverpoolvscoventry1600hdquality">
+    <display-name lang="en">Liverpool vs Coventry 16:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="liverpoolvscoventry1600hdquality">
+    <title lang="en">Liverpool vs Coventry</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="liverpoolvscoventry1600lowquality">
+    <display-name lang="en">Liverpool vs Coventry 16:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="liverpoolvscoventry1600lowquality">
+    <title lang="en">Liverpool vs Coventry</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="forestvsfulham1600hdquality">
+    <display-name lang="en">Forest vs Fulham 16:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="forestvsfulham1600hdquality">
+    <title lang="en">Forest vs Fulham</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="forestvsfulham1600lowquality">
+    <display-name lang="en">Forest vs Fulham 16:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="forestvsfulham1600lowquality">
+    <title lang="en">Forest vs Fulham</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="sunderlandvshull1600hdquality">
+    <display-name lang="en">Sunderland vs Hull 16:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="sunderlandvshull1600hdquality">
+    <title lang="en">Sunderland vs Hull</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="sunderlandvshull1600lowquality">
+    <display-name lang="en">Sunderland vs Hull 16:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="sunderlandvshull1600lowquality">
+    <title lang="en">Sunderland vs Hull</title>
+    <category lang="en">EPL</category>
+  </programme>
+  <channel id="leinstervsulster2045premiersportsfhd">
+    <display-name lang="en">Leinster vs Ulster 20:45 (PREMIER SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102194500 +0000" stop="20270102224500 +0000" channel="leinstervsulster2045premiersportsfhd">
+    <title lang="en">Leinster vs Ulster</title>
+    <category lang="en">Rugby</category>
+  </programme>
+  <channel id="edinburghvsbenetton1830premiersportsfhd">
+    <display-name lang="en">Edinburgh vs Benetton 18:30 (PREMIER SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="edinburghvsbenetton1830premiersportsfhd">
+    <title lang="en">Edinburgh vs Benetton</title>
+    <category lang="en">Rugby</category>
   </programme>
 </tv>
