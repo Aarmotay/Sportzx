@@ -1,204 +1,292 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="sportzx">
-  <channel id="rayovallecanovsatlticomadrid1400daznmultiaudio">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (DAZN (Multi-Audio))</display-name>
+  <channel id="hornetsvscavaliers1900skytopevent">
+    <display-name lang="en">Hornets vs Cavaliers 19:00 (SKY TOP EVENT)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400daznmultiaudio">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="hornetsvscavaliers1900skytopevent">
+    <title lang="en">Hornets vs Cavaliers</title>
+    <category lang="en">NBA</category>
   </programme>
-  <channel id="rayovallecanovsatlticomadrid1400beinenglishfhd">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (beIN ENGLISH FHD)</display-name>
+  <channel id="hornetsvscavaliers1900server1hd">
+    <display-name lang="en">Hornets vs Cavaliers 19:00 (SERVER 1 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400beinenglishfhd">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="hornetsvscavaliers1900server1hd">
+    <title lang="en">Hornets vs Cavaliers</title>
+    <category lang="en">NBA</category>
   </programme>
-  <channel id="rayovallecanovsatlticomadrid1400dsportsfhd">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (D SPORTS FHD)</display-name>
+  <channel id="hornetsvscavaliers1900fhdquality">
+    <display-name lang="en">Hornets vs Cavaliers 19:00 (FHD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400dsportsfhd">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="hornetsvscavaliers1900fhdquality">
+    <title lang="en">Hornets vs Cavaliers</title>
+    <category lang="en">NBA</category>
   </programme>
-  <channel id="rayovallecanovsatlticomadrid1400cazetvfhd">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (CAZE TV FHD)</display-name>
+  <channel id="hornetsvscavaliers1900lowquality">
+    <display-name lang="en">Hornets vs Cavaliers 19:00 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400cazetvfhd">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="hornetsvscavaliers1900lowquality">
+    <title lang="en">Hornets vs Cavaliers</title>
+    <category lang="en">NBA</category>
   </programme>
-  <channel id="rayovallecanovsatlticomadrid1400beinlaligafhd">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (beIN LaLiga FHD)</display-name>
+  <channel id="monzavsmilan2045daznmulticommentary">
+    <display-name lang="en">Monza vs Milan 20:45 (DAZN Multi Commentary)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400beinlaligafhd">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
-  </programme>
-  <channel id="rayovallecanovsatlticomadrid1400espndeporteshd">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (ESPN DEPORTES HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400espndeporteshd">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
-  </programme>
-  <channel id="rayovallecanovsatlticomadrid1400lowquality">
-    <display-name lang="en">Rayo Vallecano vs Atlético Madrid 14:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="rayovallecanovsatlticomadrid1400lowquality">
-    <title lang="en">Rayo Vallecano vs Atlético Madrid</title>
-    <category lang="en">LaLiga</category>
-  </programme>
-  <channel id="fiorentinavslazio1500daznsportsenit">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (DAZN SPORTS (EN IT))</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500daznsportsenit">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045daznmulticommentary">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500paramountenit">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (PARAMOUNT  (EN IT))</display-name>
+  <channel id="monzavsmilan2045paramountfhd">
+    <display-name lang="en">Monza vs Milan 20:45 (PARAMOUNT  FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500paramountenit">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045paramountfhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500fubosportsfhd">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (FUBO SPORTS FHD)</display-name>
+  <channel id="monzavsmilan2045fubosportsfhd">
+    <display-name lang="en">Monza vs Milan 20:45 (FUBO SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500fubosportsfhd">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045fubosportsfhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500peacocktves">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (PEACOCK TV (ES))</display-name>
+  <channel id="monzavsmilan2045tntsportsfhd">
+    <display-name lang="en">Monza vs Milan 20:45 (TNT SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500peacocktves">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045tntsportsfhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500daznitaliafhd">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (DAZN ITALIA FHD)</display-name>
+  <channel id="monzavsmilan2045beinenglishfhd">
+    <display-name lang="en">Monza vs Milan 20:45 (beIN ENGLISH FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500daznitaliafhd">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045beinenglishfhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500beinenglishfhd">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (beIN ENGLISH FHD)</display-name>
+  <channel id="monzavsmilan2045daznitaliafhd">
+    <display-name lang="en">Monza vs Milan 20:45 (DAZN ITALIA FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500beinenglishfhd">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045daznitaliafhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500cbsnetwork">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (CBS NETWORK)</display-name>
+  <channel id="monzavsmilan2045sport1czfhd">
+    <display-name lang="en">Monza vs Milan 20:45 (SPORT 1 CZ FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500cbsnetwork">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045sport1czfhd">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500sport1czfhd">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (SPORT 1 CZ FHD)</display-name>
+  <channel id="monzavsmilan2045hdquality">
+    <display-name lang="en">Monza vs Milan 20:45 (HD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500sport1czfhd">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045hdquality">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="fiorentinavslazio1500lowquality">
-    <display-name lang="en">Fiorentina vs Lazio 15:00 (LOW QUALITY)</display-name>
+  <channel id="monzavsmilan2045lowquality">
+    <display-name lang="en">Monza vs Milan 20:45 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="fiorentinavslazio1500lowquality">
-    <title lang="en">Fiorentina vs Lazio</title>
+  <programme start="20270102194500 +0000" stop="20270102215000 +0000" channel="monzavsmilan2045lowquality">
+    <title lang="en">Monza vs Milan</title>
     <category lang="en">Serie A</category>
   </programme>
-  <channel id="torinovsvenezia1500daznsportsenit">
-    <display-name lang="en">Torino vs Venezia 15:00 (DAZN SPORTS (EN IT))</display-name>
+  <channel id="wisconsinvsoklahoma1800server1hd">
+    <display-name lang="en">Wisconsin vs Oklahoma 18:00 (SERVER 1 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500daznsportsenit">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102170000 +0000" stop="20270102203000 +0000" channel="wisconsinvsoklahoma1800server1hd">
+    <title lang="en">Wisconsin vs Oklahoma</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="torinovsvenezia1500paramountfhd">
-    <display-name lang="en">Torino vs Venezia 15:00 (PARAMOUNT  FHD)</display-name>
+  <channel id="wisconsinvsoklahoma1800server2hd">
+    <display-name lang="en">Wisconsin vs Oklahoma 18:00 (SERVER 2 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500paramountfhd">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102170000 +0000" stop="20270102203000 +0000" channel="wisconsinvsoklahoma1800server2hd">
+    <title lang="en">Wisconsin vs Oklahoma</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="torinovsvenezia1500fubosportsfhd">
-    <display-name lang="en">Torino vs Venezia 15:00 (FUBO SPORTS FHD)</display-name>
+  <channel id="wisconsinvsoklahoma1800lowquality">
+    <display-name lang="en">Wisconsin vs Oklahoma 18:00 (LOW QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500fubosportsfhd">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102170000 +0000" stop="20270102203000 +0000" channel="wisconsinvsoklahoma1800lowquality">
+    <title lang="en">Wisconsin vs Oklahoma</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="torinovsvenezia1500peacocktves">
-    <display-name lang="en">Torino vs Venezia 15:00 (PEACOCK TV (ES))</display-name>
+  <channel id="panthersvscanadiens1900server1hd">
+    <display-name lang="en">Panthers vs Canadiens 19:00 (SERVER 1 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500peacocktves">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="panthersvscanadiens1900server1hd">
+    <title lang="en">Panthers vs Canadiens</title>
+    <category lang="en">NHL</category>
   </programme>
-  <channel id="torinovsvenezia1500daznitaliafhd">
-    <display-name lang="en">Torino vs Venezia 15:00 (DAZN ITALIA FHD)</display-name>
+  <channel id="panthersvscanadiens1900fhdquality">
+    <display-name lang="en">Panthers vs Canadiens 19:00 (FHD QUALITY)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500daznitaliafhd">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="panthersvscanadiens1900fhdquality">
+    <title lang="en">Panthers vs Canadiens</title>
+    <category lang="en">NHL</category>
   </programme>
-  <channel id="torinovsvenezia1500lowquality">
-    <display-name lang="en">Torino vs Venezia 15:00 (LOW QUALITY)</display-name>
+  <channel id="davidsonvsdayton2030server1hd">
+    <display-name lang="en">Davidson vs Dayton 20:30 (SERVER 1 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102140000 +0000" stop="20270102160500 +0000" channel="torinovsvenezia1500lowquality">
-    <title lang="en">Torino vs Venezia</title>
-    <category lang="en">Serie A</category>
+  <programme start="20270102193000 +0000" stop="20270102223000 +0000" channel="davidsonvsdayton2030server1hd">
+    <title lang="en">Davidson vs Dayton</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="alfaisalyvsalriyadh1430hdquality">
-    <display-name lang="en">Al Faisaly vs Al-Riyadh 14:30 (HD QUALITY)</display-name>
+  <channel id="pittsburghvsmiami2000espnsportshd">
+    <display-name lang="en">Pittsburgh vs Miami 20:00 (ESPN SPORTS HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102133000 +0000" stop="20270102153500 +0000" channel="alfaisalyvsalriyadh1430hdquality">
-    <title lang="en">Al Faisaly vs Al-Riyadh</title>
-    <category lang="en">Pro League</category>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="pittsburghvsmiami2000espnsportshd">
+    <title lang="en">Pittsburgh vs Miami</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="alfaisalyvsalriyadh1430lowquality">
-    <display-name lang="en">Al Faisaly vs Al-Riyadh 14:30 (LOW QUALITY)</display-name>
+  <channel id="pittsburghvsmiami2000server1hd">
+    <display-name lang="en">Pittsburgh vs Miami 20:00 (SERVER 1 HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102133000 +0000" stop="20270102153500 +0000" channel="alfaisalyvsalriyadh1430lowquality">
-    <title lang="en">Al Faisaly vs Al-Riyadh</title>
-    <category lang="en">Pro League</category>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="pittsburghvsmiami2000server1hd">
+    <title lang="en">Pittsburgh vs Miami</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="eibarvsrealsociedadb1400laligahypermotiones">
-    <display-name lang="en">Eibar vs Real Sociedad B 14:00 (Laliga Hypermotion ES)</display-name>
+  <channel id="depaulvsprovidence2000foxsportsfhd">
+    <display-name lang="en">DePaul vs Providence 20:00 (FOX SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102130000 +0000" stop="20270102150500 +0000" channel="eibarvsrealsociedadb1400laligahypermotiones">
-    <title lang="en">Eibar vs Real Sociedad B</title>
-    <category lang="en">LaLiga 2</category>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="depaulvsprovidence2000foxsportsfhd">
+    <title lang="en">DePaul vs Providence</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="depaulvsprovidence2000server1hd">
+    <display-name lang="en">DePaul vs Providence 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="depaulvsprovidence2000server1hd">
+    <title lang="en">DePaul vs Providence</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="miamiohiovseasternmichigan2000server1hd">
+    <display-name lang="en">Miami Ohio vs Eastern Michigan 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="miamiohiovseasternmichigan2000server1hd">
+    <title lang="en">Miami Ohio vs Eastern Michigan</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="norfolkstvsnccentral2000server1hd">
+    <display-name lang="en">Norfolk St. vs NC Central 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="norfolkstvsnccentral2000server1hd">
+    <title lang="en">Norfolk St. vs NC Central</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="pennstatevsoregon2000btnsportsfhd">
+    <display-name lang="en">Penn State vs Oregon 20:00 (BTN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="pennstatevsoregon2000btnsportsfhd">
+    <title lang="en">Penn State vs Oregon</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="pennstatevsoregon2000server1hd">
+    <display-name lang="en">Penn State vs Oregon 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="pennstatevsoregon2000server1hd">
+    <title lang="en">Penn State vs Oregon</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="uabvseastcarolina2000server1hd">
+    <display-name lang="en">UAB vs East Carolina 20:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="uabvseastcarolina2000server1hd">
+    <title lang="en">UAB vs East Carolina</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="olemissvsgeorgiabulldogs1900server1hd">
+    <display-name lang="en">Ole Miss vs Georgia Bulldogs 19:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="olemissvsgeorgiabulldogs1900server1hd">
+    <title lang="en">Ole Miss vs Georgia Bulldogs</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="ncstatevsclemson1900server1hd">
+    <display-name lang="en">NC State vs Clemson 19:00 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="ncstatevsclemson1900server1hd">
+    <title lang="en">NC State vs Clemson</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="leicestertigersvsexeterchiefs1830tntsportsaq">
+    <display-name lang="en">Leicester Tigers vs Exeter Chiefs 18:30 (TNT SPORTS AQ)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="leicestertigersvsexeterchiefs1830tntsportsaq">
+    <title lang="en">Leicester Tigers vs Exeter Chiefs</title>
+    <category lang="en">Rugby</category>
+  </programme>
+  <channel id="leicestertigersvsexeterchiefs1830flosportsaq">
+    <display-name lang="en">Leicester Tigers vs Exeter Chiefs 18:30 (FLO SPORTS AQ)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="leicestertigersvsexeterchiefs1830flosportsaq">
+    <title lang="en">Leicester Tigers vs Exeter Chiefs</title>
+    <category lang="en">Rugby</category>
+  </programme>
+  <channel id="leicestertigersvsexeterchiefs1830novasportczaq">
+    <display-name lang="en">Leicester Tigers vs Exeter Chiefs 18:30 (NOVA SPORT CZ AQ)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="leicestertigersvsexeterchiefs1830novasportczaq">
+    <title lang="en">Leicester Tigers vs Exeter Chiefs</title>
+    <category lang="en">Rugby</category>
+  </programme>
+  <channel id="dartspdc2030daznsportsfhd">
+    <display-name lang="en">DARTS PDC 20:30 (DAZN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102193000 +0000" stop="20270102230000 +0000" channel="dartspdc2030daznsportsfhd">
+    <title lang="en">DARTS PDC</title>
+    <category lang="en">Darts</category>
+  </programme>
+  <channel id="dartspdc2030sport1fhd">
+    <display-name lang="en">DARTS PDC 20:30 (SPORT 1 FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102193000 +0000" stop="20270102230000 +0000" channel="dartspdc2030sport1fhd">
+    <title lang="en">DARTS PDC</title>
+    <category lang="en">Darts</category>
+  </programme>
+  <channel id="dartspdc2030novasportfhd">
+    <display-name lang="en">DARTS PDC 20:30 (NOVA SPORT FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102193000 +0000" stop="20270102230000 +0000" channel="dartspdc2030novasportfhd">
+    <title lang="en">DARTS PDC</title>
+    <category lang="en">Darts</category>
   </programme>
   <channel id="wwe0200tsnsports">
     <display-name lang="en">WWE 02:00 (TSN SPORTS)</display-name>
@@ -215,14 +303,6 @@
   <programme start="20270107010000 +0000" stop="20270107033000 +0000" channel="wwe0200foxsportspremium">
     <title lang="en">WWE</title>
     <category lang="en">WWE</category>
-  </programme>
-  <channel id="bigbashleague0915willowfhd">
-    <display-name lang="en">Big Bash League 09:15 (WILLOW FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915willowfhd">
-    <title lang="en">Big Bash League</title>
-    <category lang="en">BBL</category>
   </programme>
   <channel id="bigbashleague0915foxcricketfhd">
     <display-name lang="en">Big Bash League 09:15 (FOX CRICKET FHD)</display-name>
@@ -245,14 +325,6 @@
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
   <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915skycricketfhd">
-    <title lang="en">Big Bash League</title>
-    <category lang="en">BBL</category>
-  </programme>
-  <channel id="bigbashleague0915willowalt">
-    <display-name lang="en">Big Bash League 09:15 (WILLOW ALT)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270103081500 +0000" stop="20270103121500 +0000" channel="bigbashleague0915willowalt">
     <title lang="en">Big Bash League</title>
     <category lang="en">BBL</category>
   </programme>
@@ -304,19 +376,11 @@
     <title lang="en">Los Angeles Chargers</title>
     <category lang="en">NFL</category>
   </programme>
-  <channel id="losangeleschargers0200skytopevent">
-    <display-name lang="en">Los Angeles Chargers 02:00 (SKY TOP EVENT)</display-name>
+  <channel id="losangeleschargers0200sportvbrfhd">
+    <display-name lang="en">Los Angeles Chargers 02:00 (SporTV BR FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200skytopevent">
-    <title lang="en">Los Angeles Chargers</title>
-    <category lang="en">NFL</category>
-  </programme>
-  <channel id="losangeleschargers0200tsn4sportsfhd">
-    <display-name lang="en">Los Angeles Chargers 02:00 (TSN 4 SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200tsn4sportsfhd">
+  <programme start="20270103010000 +0000" stop="20270103043000 +0000" channel="losangeleschargers0200sportvbrfhd">
     <title lang="en">Los Angeles Chargers</title>
     <category lang="en">NFL</category>
   </programme>
@@ -336,108 +400,284 @@
     <title lang="en">Garcia vs Benn</title>
     <category lang="en">NFL</category>
   </programme>
-  <channel id="golazoshow1555peacocktvfhd">
-    <display-name lang="en">Golazo Show 15:55 (PEACOCK TV FHD)</display-name>
+  <channel id="northdakotastatevsohio2230cwsportshd">
+    <display-name lang="en">North Dakota State vs Ohio 22:30 (CW SPORTS HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102145500 +0000" stop="20270102171000 +0000" channel="golazoshow1555peacocktvfhd">
-    <title lang="en">Golazo Show</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102213000 +0000" stop="20270103010000 +0000" channel="northdakotastatevsohio2230cwsportshd">
+    <title lang="en">North Dakota State vs Ohio</title>
+    <category lang="en">NCAA</category>
   </programme>
-  <channel id="arsenalvsipswich1600hdquality">
-    <display-name lang="en">Arsenal vs Ipswich 16:00 (HD QUALITY)</display-name>
+  <channel id="jacksonvillejaguars2230nbcsportsfhd">
+    <display-name lang="en">Jacksonville Jaguars 22:30 (NBC SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="arsenalvsipswich1600hdquality">
-    <title lang="en">Arsenal vs Ipswich</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102213000 +0000" stop="20270103010000 +0000" channel="jacksonvillejaguars2230nbcsportsfhd">
+    <title lang="en">Jacksonville Jaguars</title>
+    <category lang="en">NFL</category>
   </programme>
-  <channel id="arsenalvsipswich1600lowquality">
-    <display-name lang="en">Arsenal vs Ipswich 16:00 (LOW QUALITY)</display-name>
+  <channel id="bluejacketsvsbruins0100premiersportsfhd">
+    <display-name lang="en">Blue Jackets vs Bruins 01:00 (PREMIER SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="arsenalvsipswich1600lowquality">
-    <title lang="en">Arsenal vs Ipswich</title>
-    <category lang="en">EPL</category>
+  <programme start="20270103000000 +0000" stop="20270103030000 +0000" channel="bluejacketsvsbruins0100premiersportsfhd">
+    <title lang="en">Blue Jackets vs Bruins</title>
+    <category lang="en">NHL</category>
   </programme>
-  <channel id="brentfordvscrystalpalace1600hdquality">
-    <display-name lang="en">Brentford vs Crystal Palace 16:00 (HD QUALITY)</display-name>
+  <channel id="goldenknightsvsavalanche0400premiersportsfhd">
+    <display-name lang="en">Golden Knights vs Avalanche 04:00 (PREMIER SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="brentfordvscrystalpalace1600hdquality">
-    <title lang="en">Brentford vs Crystal Palace</title>
-    <category lang="en">EPL</category>
+  <programme start="20270103030000 +0000" stop="20270103060000 +0000" channel="goldenknightsvsavalanche0400premiersportsfhd">
+    <title lang="en">Golden Knights vs Avalanche</title>
+    <category lang="en">NHL</category>
   </programme>
-  <channel id="brentfordvscrystalpalace1600lowquality">
-    <display-name lang="en">Brentford vs Crystal Palace 16:00 (LOW QUALITY)</display-name>
+  <channel id="usau20vslatviau200000tsnsportsfhd">
+    <display-name lang="en">USA U20 vs Latvia U20 00:00 (TSN SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="brentfordvscrystalpalace1600lowquality">
-    <title lang="en">Brentford vs Crystal Palace</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102230000 +0000" stop="20270103020000 +0000" channel="usau20vslatviau200000tsnsportsfhd">
+    <title lang="en">USA U20 vs Latvia U20</title>
+    <category lang="en">IIHF World</category>
   </programme>
-  <channel id="liverpoolvscoventry1600hdquality">
-    <display-name lang="en">Liverpool vs Coventry 16:00 (HD QUALITY)</display-name>
+  <channel id="usau20vslatviau200000tsn5sportsfhd">
+    <display-name lang="en">USA U20 vs Latvia U20 00:00 (TSN 5 SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="liverpoolvscoventry1600hdquality">
-    <title lang="en">Liverpool vs Coventry</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102230000 +0000" stop="20270103020000 +0000" channel="usau20vslatviau200000tsn5sportsfhd">
+    <title lang="en">USA U20 vs Latvia U20</title>
+    <category lang="en">IIHF World</category>
   </programme>
-  <channel id="liverpoolvscoventry1600lowquality">
-    <display-name lang="en">Liverpool vs Coventry 16:00 (LOW QUALITY)</display-name>
+  <channel id="canadau20vsslovakiau200230tsn4sportsfhd">
+    <display-name lang="en">Canada U20 vs Slovakia U20 02:30 (TSN 4 SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="liverpoolvscoventry1600lowquality">
-    <title lang="en">Liverpool vs Coventry</title>
-    <category lang="en">EPL</category>
+  <programme start="20270103013000 +0000" stop="20270103043000 +0000" channel="canadau20vsslovakiau200230tsn4sportsfhd">
+    <title lang="en">Canada U20 vs Slovakia U20</title>
+    <category lang="en">IIHF World</category>
   </programme>
-  <channel id="forestvsfulham1600hdquality">
-    <display-name lang="en">Forest vs Fulham 16:00 (HD QUALITY)</display-name>
+  <channel id="espanyolvsbarcelona2100daznmulticommentary">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (DAZN Multi Commentary)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="forestvsfulham1600hdquality">
-    <title lang="en">Forest vs Fulham</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100daznmulticommentary">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
   </programme>
-  <channel id="forestvsfulham1600lowquality">
-    <display-name lang="en">Forest vs Fulham 16:00 (LOW QUALITY)</display-name>
+  <channel id="espanyolvsbarcelona2100premiersportsfhd">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (PREMIER SPORTS FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="forestvsfulham1600lowquality">
-    <title lang="en">Forest vs Fulham</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100premiersportsfhd">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
   </programme>
-  <channel id="sunderlandvshull1600hdquality">
-    <display-name lang="en">Sunderland vs Hull 16:00 (HD QUALITY)</display-name>
+  <channel id="espanyolvsbarcelona2100beinenglishfhd">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (beIN ENGLISH FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="sunderlandvshull1600hdquality">
-    <title lang="en">Sunderland vs Hull</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100beinenglishfhd">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
   </programme>
-  <channel id="sunderlandvshull1600lowquality">
-    <display-name lang="en">Sunderland vs Hull 16:00 (LOW QUALITY)</display-name>
+  <channel id="espanyolvsbarcelona2100cazetvfhd">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (CAZE TV FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102150000 +0000" stop="20270102170500 +0000" channel="sunderlandvshull1600lowquality">
-    <title lang="en">Sunderland vs Hull</title>
-    <category lang="en">EPL</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100cazetvfhd">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
   </programme>
-  <channel id="leinstervsulster2045premiersportsfhd">
-    <display-name lang="en">Leinster vs Ulster 20:45 (PREMIER SPORTS FHD)</display-name>
+  <channel id="espanyolvsbarcelona2100beinlaligafhd">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (beIN LaLiga FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102194500 +0000" stop="20270102224500 +0000" channel="leinstervsulster2045premiersportsfhd">
-    <title lang="en">Leinster vs Ulster</title>
-    <category lang="en">Rugby</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100beinlaligafhd">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
   </programme>
-  <channel id="edinburghvsbenetton1830premiersportsfhd">
-    <display-name lang="en">Edinburgh vs Benetton 18:30 (PREMIER SPORTS FHD)</display-name>
+  <channel id="espanyolvsbarcelona2100espndeporteshd">
+    <display-name lang="en">Espanyol vs Barcelona 21:00 (ESPN DEPORTES HD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="edinburghvsbenetton1830premiersportsfhd">
-    <title lang="en">Edinburgh vs Benetton</title>
-    <category lang="en">Rugby</category>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="espanyolvsbarcelona2100espndeporteshd">
+    <title lang="en">Espanyol vs Barcelona</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="realsociedadvsosasuna1830daznsportsfhd">
+    <display-name lang="en">Real Sociedad vs Osasuna 18:30 (DAZN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102193500 +0000" channel="realsociedadvsosasuna1830daznsportsfhd">
+    <title lang="en">Real Sociedad vs Osasuna</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="realsociedadvsosasuna1830cazetvfhd">
+    <display-name lang="en">Real Sociedad vs Osasuna 18:30 (CAZE TV FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102173000 +0000" stop="20270102193500 +0000" channel="realsociedadvsosasuna1830cazetvfhd">
+    <title lang="en">Real Sociedad vs Osasuna</title>
+    <category lang="en">LaLiga</category>
+  </programme>
+  <channel id="monacovsnice2100daznmultiaudio">
+    <display-name lang="en">Monaco vs Nice 21:00 (DAZN (Multi-Audio))</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="monacovsnice2100daznmultiaudio">
+    <title lang="en">Monaco vs Nice</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="monacovsnice2100beinsportsfhd">
+    <display-name lang="en">Monaco vs Nice 21:00 (beIN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="monacovsnice2100beinsportsfhd">
+    <title lang="en">Monaco vs Nice</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="monacovsnice2100beinespanolfhd">
+    <display-name lang="en">Monaco vs Nice 21:00 (beIN Espanol FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="monacovsnice2100beinespanolfhd">
+    <title lang="en">Monaco vs Nice</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="monacovsnice2100hdquality">
+    <display-name lang="en">Monaco vs Nice 21:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="monacovsnice2100hdquality">
+    <title lang="en">Monaco vs Nice</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="monacovsnice2100lowquality">
+    <display-name lang="en">Monaco vs Nice 21:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="monacovsnice2100lowquality">
+    <title lang="en">Monaco vs Nice</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="lorientvsauxerre2100daznsportsfhd">
+    <display-name lang="en">Lorient vs Auxerre 21:00 (DAZN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="lorientvsauxerre2100daznsportsfhd">
+    <title lang="en">Lorient vs Auxerre</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="lorientvsauxerre2100hdquality">
+    <display-name lang="en">Lorient vs Auxerre 21:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="lorientvsauxerre2100hdquality">
+    <title lang="en">Lorient vs Auxerre</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="lorientvsauxerre2100lowquality">
+    <display-name lang="en">Lorient vs Auxerre 21:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="lorientvsauxerre2100lowquality">
+    <title lang="en">Lorient vs Auxerre</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="toulousevsangers2100daznsportsfhd">
+    <display-name lang="en">Toulouse vs Angers 21:00 (DAZN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="toulousevsangers2100daznsportsfhd">
+    <title lang="en">Toulouse vs Angers</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="toulousevsangers2100hdquality">
+    <display-name lang="en">Toulouse vs Angers 21:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="toulousevsangers2100hdquality">
+    <title lang="en">Toulouse vs Angers</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="toulousevsangers2100lowquality">
+    <display-name lang="en">Toulouse vs Angers 21:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="toulousevsangers2100lowquality">
+    <title lang="en">Toulouse vs Angers</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="troyesvsrennes2100daznsportsfhd">
+    <display-name lang="en">Troyes vs Rennes 21:00 (DAZN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="troyesvsrennes2100daznsportsfhd">
+    <title lang="en">Troyes vs Rennes</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="troyesvsrennes2100hdquality">
+    <display-name lang="en">Troyes vs Rennes 21:00 (HD QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="troyesvsrennes2100hdquality">
+    <title lang="en">Troyes vs Rennes</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="troyesvsrennes2100lowquality">
+    <display-name lang="en">Troyes vs Rennes 21:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="troyesvsrennes2100lowquality">
+    <title lang="en">Troyes vs Rennes</title>
+    <category lang="en">Ligue 1</category>
+  </programme>
+  <channel id="sportingvssantaclara2130beinsportsfhd">
+    <display-name lang="en">Sporting vs Santa Clara 21:30 (beIN SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102203000 +0000" stop="20270102223500 +0000" channel="sportingvssantaclara2130beinsportsfhd">
+    <title lang="en">Sporting vs Santa Clara</title>
+    <category lang="en">Liga Portugal</category>
+  </programme>
+  <channel id="sportingvssantaclara2130dsportsfhd">
+    <display-name lang="en">Sporting vs Santa Clara 21:30 (D SPORTS FHD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102203000 +0000" stop="20270102223500 +0000" channel="sportingvssantaclara2130dsportsfhd">
+    <title lang="en">Sporting vs Santa Clara</title>
+    <category lang="en">Liga Portugal</category>
+  </programme>
+  <channel id="granadavsalmera2100laligahypermotiones">
+    <display-name lang="en">Granada vs Almería 21:00 (Laliga Hypermotion ES)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="granadavsalmera2100laligahypermotiones">
+    <title lang="en">Granada vs Almería</title>
+    <category lang="en">LaLiga 2</category>
+  </programme>
+  <channel id="granadavsalmera2100lowquality">
+    <display-name lang="en">Granada vs Almería 21:00 (LOW QUALITY)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102200000 +0000" stop="20270102220500 +0000" channel="granadavsalmera2100lowquality">
+    <title lang="en">Granada vs Almería</title>
+    <category lang="en">LaLiga 2</category>
+  </programme>
+  <channel id="louisianatechvsmemphis2200abcsportshd">
+    <display-name lang="en">Louisiana Tech vs Memphis 22:00 (ABC SPORTS HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102210000 +0000" stop="20270103003000 +0000" channel="louisianatechvsmemphis2200abcsportshd">
+    <title lang="en">Louisiana Tech vs Memphis</title>
+    <category lang="en">NCAA</category>
+  </programme>
+  <channel id="redwingsvsoilers2130server1hd">
+    <display-name lang="en">Red Wings vs Oilers 21:30 (SERVER 1 HD)</display-name>
+    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
+  </channel>
+  <programme start="20270102203000 +0000" stop="20270102233000 +0000" channel="redwingsvsoilers2130server1hd">
+    <title lang="en">Red Wings vs Oilers</title>
+    <category lang="en">NHL</category>
   </programme>
 </tv>
