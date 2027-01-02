@@ -1,109 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="sportzx">
-  <channel id="wizardsvsspurs2300hdquality">
-    <display-name lang="en">Wizards vs Spurs 23:00 (HD QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101220000 +0000" stop="20270102010000 +0000" channel="wizardsvsspurs2300hdquality">
-    <title lang="en">Wizards vs Spurs</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="wizardsvsspurs2300lowquality">
-    <display-name lang="en">Wizards vs Spurs 23:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101220000 +0000" stop="20270102010000 +0000" channel="wizardsvsspurs2300lowquality">
-    <title lang="en">Wizards vs Spurs</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="pistonsvsmagic0130server1hd">
-    <display-name lang="en">Pistons vs Magic 01:30 (SERVER 1 HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="pistonsvsmagic0130server1hd">
-    <title lang="en">Pistons vs Magic</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="pistonsvsmagic0130hdquality">
-    <display-name lang="en">Pistons vs Magic 01:30 (HD QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="pistonsvsmagic0130hdquality">
-    <title lang="en">Pistons vs Magic</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="pistonsvsmagic0130lowquality">
-    <display-name lang="en">Pistons vs Magic 01:30 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="pistonsvsmagic0130lowquality">
-    <title lang="en">Pistons vs Magic</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="raptorsvsclippers0130tsnsportsfhd">
-    <display-name lang="en">Raptors vs Clippers 01:30 (TSN SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130tsnsportsfhd">
-    <title lang="en">Raptors vs Clippers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="raptorsvsclippers0130tsn5sportsfhd">
-    <display-name lang="en">Raptors vs Clippers 01:30 (TSN 5 SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130tsn5sportsfhd">
-    <title lang="en">Raptors vs Clippers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="raptorsvsclippers0130server1hd">
-    <display-name lang="en">Raptors vs Clippers 01:30 (SERVER 1 HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130server1hd">
-    <title lang="en">Raptors vs Clippers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="raptorsvsclippers0130hdquality">
-    <display-name lang="en">Raptors vs Clippers 01:30 (HD QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130hdquality">
-    <title lang="en">Raptors vs Clippers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="raptorsvsclippers0130lowquality">
-    <display-name lang="en">Raptors vs Clippers 01:30 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="raptorsvsclippers0130lowquality">
-    <title lang="en">Raptors vs Clippers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="penguinsvswild0000premiersportsfhd">
-    <display-name lang="en">Penguins vs Wild 00:00 (PREMIER SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101230000 +0000" stop="20270102020000 +0000" channel="penguinsvswild0000premiersportsfhd">
-    <title lang="en">Penguins vs Wild</title>
-    <category lang="en">NHL</category>
-  </programme>
-  <channel id="penguinsvswild0000server1hd">
-    <display-name lang="en">Penguins vs Wild 00:00 (SERVER 1 HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101230000 +0000" stop="20270102020000 +0000" channel="penguinsvswild0000server1hd">
-    <title lang="en">Penguins vs Wild</title>
-    <category lang="en">NHL</category>
-  </programme>
-  <channel id="penguinsvswild0000lowquality">
-    <display-name lang="en">Penguins vs Wild 00:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101230000 +0000" stop="20270102020000 +0000" channel="penguinsvswild0000lowquality">
-    <title lang="en">Penguins vs Wild</title>
-    <category lang="en">NHL</category>
-  </programme>
   <channel id="wwenxt0200sportzxlive">
     <display-name lang="en">WWE NXT 02:00 (SportzX Live)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
@@ -172,7 +68,7 @@
     <display-name lang="en">WWE Smackdown Friday 02:00 (USA TV FHD)</display-name>
     <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
   </channel>
-  <programme start="20270102010000 +0000" stop="20270102033000 +0000" channel="wwesmackdownfriday0200usatvfhd">
+  <programme start="20270109010000 +0000" stop="20270109033000 +0000" channel="wwesmackdownfriday0200usatvfhd">
     <title lang="en">WWE Smackdown Friday</title>
     <category lang="en">WWE</category>
   </programme>
@@ -199,77 +95,5 @@
   <programme start="20270103175500 +0000" stop="20270104000000 +0000" channel="garciavsbenn1855nflkonferenzweek15">
     <title lang="en">Garcia vs Benn</title>
     <category lang="en">NFL</category>
-  </programme>
-  <channel id="wakeforestvstexas0200tsnsportsfhd">
-    <display-name lang="en">Wake Forest vs Texas 02:00 (TSN SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102010000 +0000" stop="20270102043000 +0000" channel="wakeforestvstexas0200tsnsportsfhd">
-    <title lang="en">Wake Forest vs Texas</title>
-    <category lang="en">NCAA</category>
-  </programme>
-  <channel id="wakeforestvstexas0200tsn3sportsfhd">
-    <display-name lang="en">Wake Forest vs Texas 02:00 (TSN 3 SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102010000 +0000" stop="20270102043000 +0000" channel="wakeforestvstexas0200tsn3sportsfhd">
-    <title lang="en">Wake Forest vs Texas</title>
-    <category lang="en">NCAA</category>
-  </programme>
-  <channel id="wakeforestvstexas0200server2hd">
-    <display-name lang="en">Wake Forest vs Texas 02:00 (SERVER 2 HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102010000 +0000" stop="20270102043000 +0000" channel="wakeforestvstexas0200server2hd">
-    <title lang="en">Wake Forest vs Texas</title>
-    <category lang="en">NCAA</category>
-  </programme>
-  <channel id="bucksvs76ers0200server2hd">
-    <display-name lang="en">Bucks vs 76ers 02:00 (SERVER 2 HD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102010000 +0000" stop="20270102040000 +0000" channel="bucksvs76ers0200server2hd">
-    <title lang="en">Bucks vs 76ers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="bucksvs76ers0200hdquality">
-    <display-name lang="en">Bucks vs 76ers 02:00 (HD QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270102010000 +0000" stop="20270102040000 +0000" channel="bucksvs76ers0200hdquality">
-    <title lang="en">Bucks vs 76ers</title>
-    <category lang="en">NBA</category>
-  </programme>
-  <channel id="georgiabulldogsvsbyu2200lowquality">
-    <display-name lang="en">Georgia Bulldogs vs BYU 22:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101210000 +0000" stop="20270102003000 +0000" channel="georgiabulldogsvsbyu2200lowquality">
-    <title lang="en">Georgia Bulldogs vs BYU</title>
-    <category lang="en">NCAA</category>
-  </programme>
-  <channel id="ducksvsdevils2200premiersportsfhd">
-    <display-name lang="en">Ducks vs Devils 22:00 (PREMIER SPORTS FHD)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="ducksvsdevils2200premiersportsfhd">
-    <title lang="en">Ducks vs Devils</title>
-    <category lang="en">NHL</category>
-  </programme>
-  <channel id="ducksvsdevils2200lowquality">
-    <display-name lang="en">Ducks vs Devils 22:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="ducksvsdevils2200lowquality">
-    <title lang="en">Ducks vs Devils</title>
-    <category lang="en">NHL</category>
-  </programme>
-  <channel id="sharksvsflyers2200lowquality">
-    <display-name lang="en">Sharks vs Flyers 22:00 (LOW QUALITY)</display-name>
-    <icon src="https://i.postimg.cc/d3Bxy9ss/sportzx-football-live-tv-hd-logo-removebg-preview.png" />
-  </channel>
-  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="sharksvsflyers2200lowquality">
-    <title lang="en">Sharks vs Flyers</title>
-    <category lang="en">NHL</category>
   </programme>
 </tv>
